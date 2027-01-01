@@ -1,31 +1,38 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" prefix="og: https://ogp.me/ns#">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NO HELLO — 讓每一次溝通，都從重點開始</title>
-  <meta name="description" content="NO HELLO：讓每一次溝通都從重點開始。包含 Panel 購買詢問與 Ticket 溝通示範。" />
+  <meta name="title" content="NO HELLO — 讓每一次溝通，都從重點開始" />
+  <meta name="author" content="Made by SkywarsNoob" />
+  <meta name="description" content="別只傳一句你好。開啟 Ticket 或詢問 Panel 時直接說明需求，讓每一次溝通都從重點開始。｜Made by SkywarsNoob" />
   <link rel="canonical" href="https://no_hello.noobtw.top/" />
 
-  <!-- Open Graph -->
+  <!-- Discord Embed Accent Color -->
+  <meta name="theme-color" content="#5865F2" />
+
+  <!-- Open Graph (Discord / Social Embeds) -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="zh_TW" />
-  <meta property="og:site_name" content="NO HELLO" />
+  <meta property="og:site_name" content="NO HELLO · Made by SkywarsNoob" />
   <meta property="og:url" content="https://no_hello.noobtw.top/" />
   <meta property="og:title" content="NO HELLO — 讓每一次溝通，都從重點開始" />
-  <meta property="og:description" content="NO HELLO：讓每一次溝通都從重點開始。包含 Panel 購買詢問與 Ticket 溝通示範。" />
-  <meta property="og:image" content="https://no_hello.noobtw.top/og-image.png" />
+  <meta property="og:description" content="別只傳一句你好。開啟 Ticket 或詢問 Panel 時直接說明需求，讓每一次溝通都從重點開始。｜Made by SkywarsNoob" />
+  <meta property="og:image" content="https://no_hello.noobtw.top/og-image.png?v=2" />
+  <meta property="og:image:secure_url" content="https://no_hello.noobtw.top/og-image.png?v=2" />
+  <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="NO HELLO — 讓每一次溝通，都從重點開始" />
 
-  <!-- Twitter Card -->
+  <!-- Twitter Card (Required by Discord for Large Image Embed) -->
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://no_hello.noobtw.top/" />
   <meta name="twitter:title" content="NO HELLO — 讓每一次溝通，都從重點開始" />
-  <meta name="twitter:description" content="NO HELLO：讓每一次溝通都從重點開始。包含 Panel 購買詢問與 Ticket 溝通示範。" />
-  <meta name="twitter:image" content="https://no_hello.noobtw.top/og-image.png" />
-
-  <meta name="theme-color" content="#07080A" />
+  <meta name="twitter:description" content="別只傳一句你好。開啟 Ticket 或詢問 Panel 時直接說明需求，讓每一次溝通都從重點開始。｜Made by SkywarsNoob" />
+  <meta name="twitter:image" content="https://no_hello.noobtw.top/og-image.png?v=2" />
+  <meta name="twitter:image:alt" content="NO HELLO — 讓每一次溝通，都從重點開始" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -244,32 +251,46 @@
     }
 
     .stage-mode {
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: var(--danger);
-      min-width: 80px;
-      transition: color 0.35s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #FF6B6E;
+      background-color: rgba(237, 66, 69, 0.14);
+      border: 1px solid rgba(237, 66, 69, 0.45);
+      padding: 5px 13px;
+      border-radius: 999px;
+      transition: color 0.35s ease, background-color 0.35s ease, border-color 0.35s ease;
     }
 
     .stage-mode.is-good {
-      color: var(--success);
+      color: #4ADE80;
+      background-color: rgba(59, 165, 93, 0.16);
+      border-color: rgba(59, 165, 93, 0.52);
     }
 
     .stage-rail {
-      height: 1px;
+      height: 2px;
       background-color: var(--border);
       position: relative;
       overflow: hidden;
+      border-radius: 2px;
     }
 
     .stage-rail-fill {
       position: absolute;
       inset: 0;
-      background-color: var(--blurple);
+      background-color: var(--danger);
       transform-origin: left center;
       transform: scaleX(0);
+      transition: background-color 0.35s ease;
       will-change: transform;
+    }
+
+    .stage-rail-fill.is-good {
+      background-color: var(--success);
     }
 
     .stage-clock {
@@ -291,29 +312,37 @@
       max-width: calc(100% - clamp(0px, 5vw, 96px));
     }
 
-    /* Refined Discord-inspired chat container */
+    /* Refined Discord-inspired chat container with unmistakable Bad/Good contrast */
     .chat-frame {
       background-color: var(--chat-frame);
-      border: 1px solid var(--border-strong);
+      border: 1px solid rgba(237, 66, 69, 0.42);
+      border-top: 3px solid var(--danger);
       border-radius: 10px;
-      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.48), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(237, 66, 69, 0.12);
       overflow: hidden;
       transition: border-color 0.4s ease, box-shadow 0.4s ease;
     }
 
     .chat-frame.is-good {
-      border-color: rgba(88, 101, 242, 0.42);
-      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(88, 101, 242, 0.14);
+      border-color: rgba(59, 165, 93, 0.52);
+      border-top-color: var(--success);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.54), 0 0 0 1px rgba(59, 165, 93, 0.16);
     }
 
     .chat-frame-header {
-      background-color: var(--chat-header);
+      background-color: rgba(237, 66, 69, 0.08);
       padding: 13px 22px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(237, 66, 69, 0.18);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      transition: background-color 0.4s ease, border-bottom-color 0.4s ease;
+    }
+
+    .chat-frame.is-good .chat-frame-header {
+      background-color: rgba(59, 165, 93, 0.09);
+      border-bottom-color: rgba(59, 165, 93, 0.22);
     }
 
     .chat-channel {
@@ -335,21 +364,33 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      font-size: 0.74rem;
-      font-weight: 500;
-      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #FF787B;
+      background-color: rgba(237, 66, 69, 0.16);
+      border: 1px solid rgba(237, 66, 69, 0.4);
+      padding: 4px 11px;
+      border-radius: 999px;
+      transition: color 0.35s ease, background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .chat-frame.is-good .chat-pill {
+      color: #4ADE80;
+      background-color: rgba(59, 165, 93, 0.18);
+      border-color: rgba(59, 165, 93, 0.45);
     }
 
     .status-dot {
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background-color: var(--danger);
       transition: background-color 0.35s ease;
     }
 
     .chat-frame.is-good .status-dot {
-      background-color: var(--success);
+      background-color: #4ADE80;
     }
 
     /* CSS Grid 1/1 stacking: auto-sizes to tallest scene, ZERO clipping/overflow */
@@ -570,18 +611,27 @@
     }
 
     .mobile-scene-label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 5px 12px;
+      border-radius: 999px;
       margin-bottom: 14px;
     }
 
     .mobile-scene-label--bad {
-      color: var(--danger);
+      color: #FF6B6E;
+      background-color: rgba(237, 66, 69, 0.15);
+      border: 1px solid rgba(237, 66, 69, 0.42);
     }
 
     .mobile-scene-label--good {
-      color: var(--success);
+      color: #4ADE80;
+      background-color: rgba(59, 165, 93, 0.16);
+      border: 1px solid rgba(59, 165, 93, 0.48);
     }
 
     .mobile-chat-body {
@@ -622,38 +672,6 @@
       line-height: 1.16;
       letter-spacing: -0.035em;
       color: var(--text);
-    }
-
-    .closing-cta-wrap {
-      margin-top: clamp(36px, 5vh, 56px);
-    }
-
-    .btn-ticket {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 30px;
-      background-color: var(--blurple);
-      color: #FFFFFF;
-      font-size: 0.96rem;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      border-radius: 5px;
-      transition: background-color 0.2s ease, transform 0.2s var(--ease);
-    }
-
-    .btn-ticket:hover {
-      background-color: var(--blurple-hover);
-      transform: translateY(-2px);
-    }
-
-    .btn-ticket:active {
-      transform: translateY(0);
-    }
-
-    .btn-ticket:focus-visible {
-      outline: 2px solid var(--blurple);
-      outline-offset: 3px;
     }
 
     /* Footer — Normal flow, bottom-right */
@@ -773,7 +791,7 @@
         <div id="stage-watermark" class="stage-watermark" aria-hidden="true">01</div>
 
         <div class="stage-topbar">
-          <span id="stage-mode" class="stage-mode">錯誤示範</span>
+          <span id="stage-mode" class="stage-mode">✕ 錯誤示範</span>
           <div class="stage-rail" aria-hidden="true">
             <div id="stage-rail-fill" class="stage-rail-fill"></div>
           </div>
@@ -789,7 +807,7 @@
               </div>
               <div class="chat-pill">
                 <span class="status-dot" aria-hidden="true"></span>
-                <span id="chat-pill-text">等待補充說明</span>
+                <span id="chat-pill-text">✕ 錯誤示範 · 等待中</span>
               </div>
             </div>
 
@@ -894,7 +912,7 @@
     <!-- ACT II (Mobile / Short Viewport / Reduced Motion): Clean Vertical Dialogue -->
     <section class="act-dialogue-mobile" aria-label="溝通情境對比">
       <div class="mobile-scene">
-        <div class="mobile-scene-label mobile-scene-label--bad">錯誤示範 · 10 分鐘未進入正題</div>
+        <div class="mobile-scene-label mobile-scene-label--bad">✕ 錯誤示範 · 10 分鐘未進入正題</div>
         <div class="chat-frame">
           <div class="chat-frame-header">
             <div class="chat-channel">
@@ -957,7 +975,7 @@
       </div>
 
       <div class="mobile-scene">
-        <div class="mobile-scene-label mobile-scene-label--good">正確示範 · 1 分鐘直接確認</div>
+        <div class="mobile-scene-label mobile-scene-label--good">✓ 正確示範 · 1 分鐘直接確認</div>
         <div class="chat-frame is-good">
           <div class="chat-frame-header">
             <div class="chat-channel">
@@ -1007,14 +1025,6 @@
         <h2 id="closing-headline" class="closing-headline">
           少一點來回，<br />直接說重點。
         </h2>
-        <div class="closing-cta-wrap">
-          <a
-            href="https://discord.com/channels/1477968034307112970/1477968362402480269"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-ticket"
-          >開啟 Ticket</a>
-        </div>
       </div>
 
       <footer class="site-footer">
@@ -1178,9 +1188,10 @@
             if (isGood !== cachedModeGood) {
               cachedModeGood = isGood;
               if (chatFrame) chatFrame.classList.toggle('is-good', isGood);
+              if (stageRailFill) stageRailFill.classList.toggle('is-good', isGood);
               if (stageMode) {
                 stageMode.classList.toggle('is-good', isGood);
-                stageMode.textContent = isGood ? '正確示範' : '錯誤示範';
+                stageMode.textContent = isGood ? '✓ 正確示範' : '✕ 錯誤示範';
               }
             }
 
@@ -1190,7 +1201,7 @@
               stageWatermark.textContent = wm;
             }
 
-            var pill = isGood ? '立即處理' : (p >= 0.40 ? '仍未進入正題' : '等待補充說明');
+            var pill = isGood ? '✓ 正確示範 · 立即處理' : (p >= 0.40 ? '✕ 錯誤示範 · 仍未進入正題' : '✕ 錯誤示範 · 等待中');
             if (chatPillText && pill !== cachedPill) {
               cachedPill = pill;
               chatPillText.textContent = pill;
