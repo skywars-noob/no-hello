@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NO HELLO — 讓每一次溝通，都從重點開始</title>
-  <meta name="description" content="NO HELLO：讓每一次溝通都從重點開始。包含 Panel 購買詢問、Ticket 溝通示範與付款方式說明。" />
+  <meta name="description" content="NO HELLO：讓每一次溝通都從重點開始。包含 Panel 購買詢問與 Ticket 溝通示範。" />
   <link rel="canonical" href="https://no_hello.noobtw.top/" />
 
   <!-- Open Graph -->
@@ -13,7 +13,7 @@
   <meta property="og:site_name" content="NO HELLO" />
   <meta property="og:url" content="https://no_hello.noobtw.top/" />
   <meta property="og:title" content="NO HELLO — 讓每一次溝通，都從重點開始" />
-  <meta property="og:description" content="NO HELLO：讓每一次溝通都從重點開始。包含 Panel 購買詢問、Ticket 溝通示範與付款方式說明。" />
+  <meta property="og:description" content="NO HELLO：讓每一次溝通都從重點開始。包含 Panel 購買詢問與 Ticket 溝通示範。" />
   <meta property="og:image" content="https://no_hello.noobtw.top/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -22,7 +22,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="NO HELLO — 讓每一次溝通，都從重點開始" />
-  <meta name="twitter:description" content="NO HELLO：讓每一次溝通都從重點開始。包含 Panel 購買詢問、Ticket 溝通示範與付款方式說明。" />
+  <meta name="twitter:description" content="NO HELLO：讓每一次溝通都從重點開始。包含 Panel 購買詢問與 Ticket 溝通示範。" />
   <meta name="twitter:image" content="https://no_hello.noobtw.top/og-image.png" />
 
   <meta name="theme-color" content="#07080A" />
@@ -37,13 +37,17 @@
       --bg-secondary: #0B0D11;
       --surface: #111318;
       --surface-raised: #181B22;
+      --chat-frame: #16181F;
+      --chat-header: #12141A;
+      --chat-footer: #111318;
+      --chat-hover: rgba(255, 255, 255, 0.028);
       --blurple: #5865F2;
       --blurple-hover: #4752C4;
       --text: #F3F4F6;
       --text-secondary: #A1A1AA;
       --text-muted: #666B75;
       --border: rgba(255, 255, 255, 0.07);
-      --border-strong: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(255, 255, 255, 0.13);
       --danger: #ED4245;
       --success: #3BA55D;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -209,7 +213,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: clamp(28px, 4.5vh, 48px) var(--gutter) clamp(32px, 5vh, 56px);
+      padding: clamp(22px, 3.6vh, 42px) var(--gutter) clamp(24px, 3.8vh, 46px);
       overflow: hidden;
     }
 
@@ -222,7 +226,7 @@
       font-weight: 800;
       line-height: 0.82;
       letter-spacing: -0.06em;
-      color: rgba(255, 255, 255, 0.028);
+      color: rgba(255, 255, 255, 0.025);
       pointer-events: none;
       user-select: none;
       will-change: transform, opacity;
@@ -236,6 +240,7 @@
       grid-template-columns: auto minmax(0, 1fr) auto;
       gap: clamp(16px, 3vw, 36px);
       align-items: center;
+      flex-shrink: 0;
     }
 
     .stage-mode {
@@ -243,7 +248,7 @@
       font-weight: 600;
       letter-spacing: 0.08em;
       color: var(--danger);
-      min-width: 96px;
+      min-width: 80px;
       transition: color 0.35s ease;
     }
 
@@ -268,7 +273,7 @@
     }
 
     .stage-clock {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 500;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
@@ -276,36 +281,92 @@
       text-align: right;
     }
 
-    /* Center asymmetric editorial dialogue plane */
+    /* Center asymmetric editorial chat stage (overflow-proof) */
     .stage-center {
       position: relative;
       z-index: 2;
-      width: 100%;
-      max-width: 820px;
+      width: min(100%, 780px);
       margin: auto 0;
-      margin-left: clamp(0px, 6vw, 110px);
+      margin-left: clamp(0px, 5vw, 96px);
+      max-width: calc(100% - clamp(0px, 5vw, 96px));
     }
 
+    /* Refined Discord-inspired chat container */
+    .chat-frame {
+      background-color: var(--chat-frame);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.48), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+      overflow: hidden;
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .chat-frame.is-good {
+      border-color: rgba(88, 101, 242, 0.42);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(88, 101, 242, 0.14);
+    }
+
+    .chat-frame-header {
+      background-color: var(--chat-header);
+      padding: 13px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .chat-channel {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+
+    .chat-hash {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .chat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--danger);
+      transition: background-color 0.35s ease;
+    }
+
+    .chat-frame.is-good .status-dot {
+      background-color: var(--success);
+    }
+
+    /* CSS Grid 1/1 stacking: auto-sizes to tallest scene, ZERO clipping/overflow */
     .dialogue-canvas {
-      position: relative;
-      background-color: var(--surface);
-      border-left: 2px solid var(--danger);
-      padding: clamp(24px, 3.5vw, 40px) clamp(22px, 3.5vw, 44px);
-      min-height: 360px;
-      transition: border-left-color 0.4s ease, background-color 0.4s ease;
-    }
-
-    .dialogue-canvas.is-good {
-      border-left-color: var(--blurple);
-      background-color: var(--surface-raised);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      padding: clamp(18px, 2.6vh, 26px) clamp(18px, 2.8vw, 28px);
+      overflow: hidden;
     }
 
     .dialogue-layer {
-      position: absolute;
-      inset: clamp(24px, 3.5vw, 40px) clamp(22px, 3.5vw, 44px);
+      grid-area: 1 / 1;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
+      justify-content: center;
+      gap: 4px;
+      min-width: 0;
       will-change: transform, opacity;
     }
 
@@ -315,97 +376,152 @@
     }
 
     .msg {
-      padding: 10px 14px;
-      margin: 0 -14px;
-      border-radius: 4px;
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      padding: 8px 10px;
+      margin: 0 -10px;
+      border-radius: 6px;
       transition: background-color 0.16s ease;
       will-change: transform, opacity;
     }
 
     .msg:hover {
-      background-color: rgba(255, 255, 255, 0.03);
+      background-color: var(--chat-hover);
     }
 
-    .msg + .msg {
-      margin-top: 6px;
+    .msg-monogram {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .msg-monogram--admin {
+      background-color: rgba(88, 101, 242, 0.16);
+      border-color: rgba(88, 101, 242, 0.34);
+      color: #A5B0FF;
+    }
+
+    .msg-body {
+      min-width: 0;
     }
 
     .msg-meta {
       display: flex;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 4px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 2px;
+      flex-wrap: wrap;
     }
 
     .msg-author {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--text);
     }
 
     .msg-author--admin {
-      color: #8E9BFF;
+      color: #9AA6FF;
+    }
+
+    .role-badge {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background-color: rgba(88, 101, 242, 0.16);
+      color: #A5B0FF;
+      line-height: 1.45;
     }
 
     .msg-time {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
     }
 
     .msg-text {
-      font-size: clamp(0.98rem, 1.35vw, 1.12rem);
-      line-height: 1.65;
+      font-size: clamp(0.94rem, 1.25vw, 1.03rem);
+      line-height: 1.58;
       color: #E2E4E9;
       word-break: break-word;
+      overflow-wrap: anywhere;
     }
 
+    /* Editorial hairline waiting separator */
     .msg-gap {
-      padding: 4px 0;
-      font-size: 0.74rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 2px 0;
+      font-size: 0.72rem;
       color: var(--text-muted);
       letter-spacing: 0.04em;
       will-change: opacity;
     }
 
-    /* Bottom contextual bar inside sticky stage */
-    .stage-bottom {
-      position: relative;
-      z-index: 2;
+    .msg-gap::before,
+    .msg-gap::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background-color: rgba(255, 255, 255, 0.055);
+    }
+
+    /* Integrated bottom strip inside chat frame */
+    .chat-frame-footer {
+      background-color: var(--chat-footer);
+      border-top: 1px solid var(--border);
+      padding: 12px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      min-height: 44px;
+      gap: 16px;
+      min-height: 54px;
     }
 
-    .stage-caption {
-      font-size: 0.92rem;
+    .chat-hint {
+      font-size: 0.84rem;
       color: var(--text-secondary);
-      transition: opacity 0.3s ease;
+      line-height: 1.45;
     }
 
     .copy-trigger {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background-color: transparent;
-      border: 1px solid var(--border-strong);
+      justify-content: center;
+      background-color: rgba(88, 101, 242, 0.14);
+      border: 1px solid rgba(88, 101, 242, 0.45);
       color: var(--text);
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       font-weight: 500;
-      padding: 10px 20px;
-      border-radius: 4px;
+      padding: 7px 16px;
+      border-radius: 5px;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
       opacity: 0;
       pointer-events: none;
-      transform: translate3d(0, 10px, 0);
+      transform: translate3d(0, 6px, 0);
       transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
       will-change: transform, opacity;
     }
 
     .copy-trigger:hover {
-      background-color: rgba(88, 101, 242, 0.14);
+      background-color: var(--blurple);
       border-color: var(--blurple);
     }
 
@@ -415,32 +531,49 @@
 
     .copy-trigger:focus-visible {
       outline: 2px solid var(--blurple);
-      outline-offset: 3px;
+      outline-offset: 2px;
     }
 
     .copy-trigger.is-copied {
+      background-color: rgba(59, 165, 93, 0.16);
       border-color: var(--success);
-      color: var(--success);
+      color: #6EE7A0;
+    }
+
+    /* Bottom quiet caption outside frame */
+    .stage-bottom {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .stage-scroll-tip {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
     }
 
     /* Mobile & Reduced-Motion Dialogue Layout */
     .act-dialogue-mobile {
       display: none;
       background-color: var(--bg-secondary);
-      padding: 68px var(--gutter);
+      padding: 64px var(--gutter);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
 
     .mobile-scene + .mobile-scene {
-      margin-top: 52px;
+      margin-top: 44px;
     }
 
     .mobile-scene-label {
       font-size: 0.78rem;
       font-weight: 600;
       letter-spacing: 0.08em;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .mobile-scene-label--bad {
@@ -451,19 +584,11 @@
       color: var(--success);
     }
 
-    .mobile-dialogue-plane {
-      background-color: var(--surface);
-      border-left: 2px solid var(--danger);
-      padding: 20px 20px;
-    }
-
-    .mobile-dialogue-plane--good {
-      border-left-color: var(--blurple);
-      background-color: var(--surface-raised);
-    }
-
-    .mobile-copy-wrap {
-      margin-top: 20px;
+    .mobile-chat-body {
+      padding: 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
     .copy-trigger--mobile {
@@ -473,89 +598,13 @@
     }
 
     /* =========================================
-       ACT III — STAGGERED EDITORIAL PAYMENT
-    ========================================= */
-    .act-payment {
-      background-color: var(--bg);
-      padding: clamp(100px, 14vw, 180px) var(--gutter);
-      overflow: hidden;
-    }
-
-    .payment-header {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 24px;
-      align-items: baseline;
-      margin-bottom: clamp(56px, 8vw, 104px);
-    }
-
-    .payment-eyebrow {
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      color: var(--text-muted);
-    }
-
-    .payment-lead {
-      font-size: clamp(1rem, 1.5vw, 1.15rem);
-      color: var(--text-secondary);
-      max-width: 440px;
-    }
-
-    .payment-stream {
-      display: flex;
-      flex-direction: column;
-      gap: clamp(44px, 6vw, 76px);
-    }
-
-    .currency-line {
-      display: flex;
-      align-items: baseline;
-      gap: clamp(20px, 3.5vw, 48px);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: clamp(20px, 3vw, 34px);
-      will-change: transform, opacity;
-    }
-
-    .currency-line--offset {
-      padding-left: clamp(0px, 18vw, 240px);
-    }
-
-    .currency-code {
-      font-size: clamp(3.2rem, 8.5vw, 6.8rem);
-      font-weight: 800;
-      line-height: 0.95;
-      letter-spacing: -0.045em;
-      color: var(--text);
-    }
-
-    .currency-meta {
-      font-size: clamp(0.98rem, 1.4vw, 1.12rem);
-      color: var(--text-secondary);
-    }
-
-    .payment-footnote-wrap {
-      margin-top: clamp(40px, 5vw, 64px);
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .payment-footnote {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      max-width: 440px;
-      line-height: 1.7;
-      will-change: transform, opacity;
-    }
-
-    /* =========================================
-       ACT IV — EXPANSIVE NEGATIVE-SPACE CLOSING
+       ACT III — EXPANSIVE NEGATIVE-SPACE CLOSING
     ========================================= */
     .act-closing {
-      background-color: var(--bg-secondary);
+      background-color: var(--bg);
       border-top: 1px solid var(--border);
-      min-height: 70svh;
-      padding: clamp(96px, 14vh, 168px) var(--gutter) clamp(40px, 6vh, 64px);
+      min-height: 76svh;
+      padding: clamp(104px, 15vh, 180px) var(--gutter) clamp(36px, 5.5vh, 60px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -589,7 +638,7 @@
       font-size: 0.96rem;
       font-weight: 500;
       letter-spacing: 0.02em;
-      border-radius: 4px;
+      border-radius: 5px;
       transition: background-color 0.2s ease, transform 0.2s var(--ease);
     }
 
@@ -630,6 +679,16 @@
     /* =========================================
        RESPONSIVE BREAKPOINTS
     ========================================= */
+    @media (max-width: 820px), (max-height: 620px) {
+      .act-dialogue-track {
+        display: none;
+      }
+
+      .act-dialogue-mobile {
+        display: block;
+      }
+    }
+
     @media (max-width: 820px) {
       .act-hero {
         min-height: 88svh;
@@ -644,30 +703,14 @@
         gap: 14px;
       }
 
-      .act-dialogue-track {
-        display: none;
+      .chat-frame-header,
+      .chat-frame-footer {
+        padding: 12px 16px;
       }
 
-      .act-dialogue-mobile {
-        display: block;
-      }
-
-      .payment-header {
-        grid-template-columns: 1fr;
+      .chat-frame-footer {
+        flex-wrap: wrap;
         gap: 12px;
-      }
-
-      .currency-line {
-        flex-direction: column;
-        gap: 8px;
-      }
-
-      .currency-line--offset {
-        padding-left: 0;
-      }
-
-      .payment-footnote-wrap {
-        justify-content: flex-start;
       }
 
       .act-closing {
@@ -738,167 +781,227 @@
         </div>
 
         <div class="stage-center">
-          <div id="dialogue-canvas" class="dialogue-canvas">
-            <!-- Bad Dialogue Scene -->
-            <div id="layer-bad" class="dialogue-layer">
-              <div class="msg" data-bad="0">
+          <div id="chat-frame" class="chat-frame">
+            <div class="chat-frame-header">
+              <div class="chat-channel">
+                <span class="chat-hash" aria-hidden="true">#</span>
+                <span>ticket</span>
+              </div>
+              <div class="chat-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="chat-pill-text">等待補充說明</span>
+              </div>
+            </div>
+
+            <div class="dialogue-canvas">
+              <!-- Bad Dialogue Scene -->
+              <div id="layer-bad" class="dialogue-layer">
+                <div class="msg" data-bad="0">
+                  <div class="msg-monogram" aria-hidden="true">用</div>
+                  <div class="msg-body">
+                    <div class="msg-meta">
+                      <span class="msg-author">使用者</span>
+                      <span class="msg-time">14:02</span>
+                    </div>
+                    <p class="msg-text">你好</p>
+                  </div>
+                </div>
+
+                <div class="msg-gap" data-bad="1">經過 3 分鐘</div>
+
+                <div class="msg" data-bad="1">
+                  <div class="msg-monogram msg-monogram--admin" aria-hidden="true">管</div>
+                  <div class="msg-body">
+                    <div class="msg-meta">
+                      <span class="msg-author msg-author--admin">管理員</span>
+                      <span class="role-badge">支援</span>
+                      <span class="msg-time">14:05</span>
+                    </div>
+                    <p class="msg-text">你好，有什麼事嗎？</p>
+                  </div>
+                </div>
+
+                <div class="msg-gap" data-bad="2">經過 4 分鐘</div>
+
+                <div class="msg" data-bad="2">
+                  <div class="msg-monogram" aria-hidden="true">用</div>
+                  <div class="msg-body">
+                    <div class="msg-meta">
+                      <span class="msg-author">使用者</span>
+                      <span class="msg-time">14:09</span>
+                    </div>
+                    <p class="msg-text">想問一下 Panel</p>
+                  </div>
+                </div>
+
+                <div class="msg-gap" data-bad="3">經過 3 分鐘</div>
+
+                <div class="msg" data-bad="3">
+                  <div class="msg-monogram msg-monogram--admin" aria-hidden="true">管</div>
+                  <div class="msg-body">
+                    <div class="msg-meta">
+                      <span class="msg-author msg-author--admin">管理員</span>
+                      <span class="role-badge">支援</span>
+                      <span class="msg-time">14:12</span>
+                    </div>
+                    <p class="msg-text">想詢問哪方面？</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Good Dialogue Scene -->
+              <div id="layer-good" class="dialogue-layer dialogue-layer--good">
+                <div class="msg" data-good="0">
+                  <div class="msg-monogram" aria-hidden="true">用</div>
+                  <div class="msg-body">
+                    <div class="msg-meta">
+                      <span class="msg-author">使用者</span>
+                      <span class="msg-time">14:02</span>
+                    </div>
+                    <p id="copy-source-text" class="msg-text">你好，想詢問 Panel 的購買方式與目前流程。</p>
+                  </div>
+                </div>
+
+                <div class="msg-gap" data-good="1">1 分鐘後</div>
+
+                <div class="msg" data-good="1">
+                  <div class="msg-monogram msg-monogram--admin" aria-hidden="true">管</div>
+                  <div class="msg-body">
+                    <div class="msg-meta">
+                      <span class="msg-author msg-author--admin">管理員</span>
+                      <span class="role-badge">支援</span>
+                      <span class="msg-time">14:03</span>
+                    </div>
+                    <p class="msg-text">可以，我幫你確認。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="chat-frame-footer">
+              <p id="stage-caption" class="chat-hint">只傳一句你好，對方只能等待或反覆追問。</p>
+              <button type="button" id="copy-btn-desktop" class="copy-trigger">複製詢問範例</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-bottom">
+          <span class="stage-scroll-tip">滾動以切換對話情境</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT II (Mobile / Short Viewport / Reduced Motion): Clean Vertical Dialogue -->
+    <section class="act-dialogue-mobile" aria-label="溝通情境對比">
+      <div class="mobile-scene">
+        <div class="mobile-scene-label mobile-scene-label--bad">錯誤示範 · 10 分鐘未進入正題</div>
+        <div class="chat-frame">
+          <div class="chat-frame-header">
+            <div class="chat-channel">
+              <span class="chat-hash" aria-hidden="true">#</span>
+              <span>ticket</span>
+            </div>
+            <div class="chat-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>來回等待</span>
+            </div>
+          </div>
+          <div class="mobile-chat-body">
+            <div class="msg">
+              <div class="msg-monogram" aria-hidden="true">用</div>
+              <div class="msg-body">
                 <div class="msg-meta">
                   <span class="msg-author">使用者</span>
                   <span class="msg-time">14:02</span>
                 </div>
                 <p class="msg-text">你好</p>
               </div>
-
-              <div class="msg-gap" data-bad="1">經過 3 分鐘</div>
-
-              <div class="msg" data-bad="1">
+            </div>
+            <div class="msg-gap">經過 3 分鐘</div>
+            <div class="msg">
+              <div class="msg-monogram msg-monogram--admin" aria-hidden="true">管</div>
+              <div class="msg-body">
                 <div class="msg-meta">
                   <span class="msg-author msg-author--admin">管理員</span>
+                  <span class="role-badge">支援</span>
                   <span class="msg-time">14:05</span>
                 </div>
                 <p class="msg-text">你好，有什麼事嗎？</p>
               </div>
-
-              <div class="msg-gap" data-bad="2">經過 4 分鐘</div>
-
-              <div class="msg" data-bad="2">
+            </div>
+            <div class="msg-gap">經過 4 分鐘</div>
+            <div class="msg">
+              <div class="msg-monogram" aria-hidden="true">用</div>
+              <div class="msg-body">
                 <div class="msg-meta">
                   <span class="msg-author">使用者</span>
                   <span class="msg-time">14:09</span>
                 </div>
                 <p class="msg-text">想問一下 Panel</p>
               </div>
-
-              <div class="msg-gap" data-bad="3">經過 3 分鐘</div>
-
-              <div class="msg" data-bad="3">
+            </div>
+            <div class="msg-gap">經過 3 分鐘</div>
+            <div class="msg">
+              <div class="msg-monogram msg-monogram--admin" aria-hidden="true">管</div>
+              <div class="msg-body">
                 <div class="msg-meta">
                   <span class="msg-author msg-author--admin">管理員</span>
+                  <span class="role-badge">支援</span>
                   <span class="msg-time">14:12</span>
                 </div>
                 <p class="msg-text">想詢問哪方面？</p>
               </div>
             </div>
-
-            <!-- Good Dialogue Scene -->
-            <div id="layer-good" class="dialogue-layer dialogue-layer--good">
-              <div class="msg" data-good="0">
-                <div class="msg-meta">
-                  <span class="msg-author">使用者</span>
-                  <span class="msg-time">14:02</span>
-                </div>
-                <p id="copy-source-text" class="msg-text">你好，想詢問 Panel 的購買方式，以及目前提供的付款方式。</p>
-              </div>
-
-              <div class="msg-gap" data-good="1">1 分鐘後</div>
-
-              <div class="msg" data-good="1">
-                <div class="msg-meta">
-                  <span class="msg-author msg-author--admin">管理員</span>
-                  <span class="msg-time">14:03</span>
-                </div>
-                <p class="msg-text">可以，我幫你確認。</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="stage-bottom">
-          <p id="stage-caption" class="stage-caption">十分鐘過去，還沒進入正題。</p>
-          <button type="button" id="copy-btn-desktop" class="copy-trigger">複製詢問範例</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ACT II (Mobile & Reduced Motion): Clean Vertical Dialogue -->
-    <section class="act-dialogue-mobile" aria-label="溝通情境對比">
-      <div class="mobile-scene">
-        <div class="mobile-scene-label mobile-scene-label--bad">錯誤示範 · 10 分鐘未進入正題</div>
-        <div class="mobile-dialogue-plane">
-          <div class="msg">
-            <div class="msg-meta">
-              <span class="msg-author">使用者</span>
-              <span class="msg-time">14:02</span>
-            </div>
-            <p class="msg-text">你好</p>
-          </div>
-          <div class="msg-gap">經過 3 分鐘</div>
-          <div class="msg">
-            <div class="msg-meta">
-              <span class="msg-author msg-author--admin">管理員</span>
-              <span class="msg-time">14:05</span>
-            </div>
-            <p class="msg-text">你好，有什麼事嗎？</p>
-          </div>
-          <div class="msg-gap">經過 4 分鐘</div>
-          <div class="msg">
-            <div class="msg-meta">
-              <span class="msg-author">使用者</span>
-              <span class="msg-time">14:09</span>
-            </div>
-            <p class="msg-text">想問一下 Panel</p>
-          </div>
-          <div class="msg-gap">經過 3 分鐘</div>
-          <div class="msg">
-            <div class="msg-meta">
-              <span class="msg-author msg-author--admin">管理員</span>
-              <span class="msg-time">14:12</span>
-            </div>
-            <p class="msg-text">想詢問哪方面？</p>
           </div>
         </div>
       </div>
 
       <div class="mobile-scene">
         <div class="mobile-scene-label mobile-scene-label--good">正確示範 · 1 分鐘直接確認</div>
-        <div class="mobile-dialogue-plane mobile-dialogue-plane--good">
-          <div class="msg">
-            <div class="msg-meta">
-              <span class="msg-author">使用者</span>
-              <span class="msg-time">14:02</span>
+        <div class="chat-frame is-good">
+          <div class="chat-frame-header">
+            <div class="chat-channel">
+              <span class="chat-hash" aria-hidden="true">#</span>
+              <span>ticket</span>
             </div>
-            <p class="msg-text">你好，想詢問 Panel 的購買方式，以及目前提供的付款方式。</p>
-          </div>
-          <div class="msg-gap">1 分鐘後</div>
-          <div class="msg">
-            <div class="msg-meta">
-              <span class="msg-author msg-author--admin">管理員</span>
-              <span class="msg-time">14:03</span>
+            <div class="chat-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>立即處理</span>
             </div>
-            <p class="msg-text">可以，我幫你確認。</p>
           </div>
-        </div>
-        <div class="mobile-copy-wrap">
-          <button type="button" id="copy-btn-mobile" class="copy-trigger copy-trigger--mobile">複製詢問範例</button>
+          <div class="mobile-chat-body">
+            <div class="msg">
+              <div class="msg-monogram" aria-hidden="true">用</div>
+              <div class="msg-body">
+                <div class="msg-meta">
+                  <span class="msg-author">使用者</span>
+                  <span class="msg-time">14:02</span>
+                </div>
+                <p class="msg-text">你好，想詢問 Panel 的購買方式與目前流程。</p>
+              </div>
+            </div>
+            <div class="msg-gap">1 分鐘後</div>
+            <div class="msg">
+              <div class="msg-monogram msg-monogram--admin" aria-hidden="true">管</div>
+              <div class="msg-body">
+                <div class="msg-meta">
+                  <span class="msg-author msg-author--admin">管理員</span>
+                  <span class="role-badge">支援</span>
+                  <span class="msg-time">14:03</span>
+                </div>
+                <p class="msg-text">可以，我幫你確認。</p>
+              </div>
+            </div>
+          </div>
+          <div class="chat-frame-footer">
+            <p class="chat-hint">一次講清楚需求，一分鐘內就能開始處理。</p>
+            <button type="button" id="copy-btn-mobile" class="copy-trigger copy-trigger--mobile">複製詢問範例</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ACT III: Staggered Editorial Payment -->
-    <section id="act-payment" class="act-payment" aria-labelledby="payment-eyebrow">
-      <div class="payment-header">
-        <h2 id="payment-eyebrow" class="payment-eyebrow">付款方式</h2>
-        <p class="payment-lead">購買諮詢透過 Ticket 進行，目前支援以下兩種付款管道。</p>
-      </div>
-
-      <div class="payment-stream">
-        <div id="currency-inr" class="currency-line">
-          <span class="currency-code">INR</span>
-          <span class="currency-meta">印度盧比</span>
-        </div>
-
-        <div id="currency-ltc" class="currency-line currency-line--offset">
-          <span class="currency-code">LTC</span>
-          <span class="currency-meta">Litecoin 加密貨幣</span>
-        </div>
-      </div>
-
-      <div class="payment-footnote-wrap">
-        <p id="payment-footnote" class="payment-footnote">實際付款資訊由管理員透過 Ticket 確認。</p>
-      </div>
-    </section>
-
-    <!-- ACT IV: Negative-Space Closing + Normal-Flow Footer -->
+    <!-- ACT III: Negative-Space Closing + Normal-Flow Footer -->
     <section id="act-closing" class="act-closing" aria-labelledby="closing-headline">
       <div id="closing-statement" class="closing-statement">
         <h2 id="closing-headline" class="closing-headline">
@@ -943,9 +1046,6 @@
         return 1 - Math.pow(1 - t, 3);
       }
 
-      /* -----------------------------------------
-         DOM References
-      ----------------------------------------- */
       var actHero = document.getElementById('act-hero');
       var wordNo = document.getElementById('word-no');
       var wordHello = document.getElementById('word-hello');
@@ -956,11 +1056,13 @@
       var stageMode = document.getElementById('stage-mode');
       var stageRailFill = document.getElementById('stage-rail-fill');
       var stageClock = document.getElementById('stage-clock');
-      var dialogueCanvas = document.getElementById('dialogue-canvas');
+      var chatFrame = document.getElementById('chat-frame');
+      var chatPillText = document.getElementById('chat-pill-text');
       var layerBad = document.getElementById('layer-bad');
       var layerGood = document.getElementById('layer-good');
       var stageCaption = document.getElementById('stage-caption');
       var copyBtnDesktop = document.getElementById('copy-btn-desktop');
+      var closingStatement = document.getElementById('closing-statement');
 
       var badGroups = [
         document.querySelectorAll('[data-bad="0"]'),
@@ -973,27 +1075,22 @@
         document.querySelectorAll('[data-good="1"]')
       ];
 
-      var currencyInr = document.getElementById('currency-inr');
-      var currencyLtc = document.getElementById('currency-ltc');
-      var paymentFootnote = document.getElementById('payment-footnote');
-      var closingStatement = document.getElementById('closing-statement');
-
       var rafPending = false;
       var cachedModeGood = false;
       var cachedClock = '';
       var cachedCaption = '';
       var cachedWatermark = '01';
+      var cachedPill = '';
 
       function applyListProgress(list, t) {
         var e = easeOut(t);
-        var y = (1 - e) * 16;
+        var y = (1 - e) * 14;
         for (var i = 0; i < list.length; i++) {
           list[i].style.opacity = e.toFixed(3);
           list[i].style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0)';
         }
       }
 
-      /* Reversible viewport-scrubbed progress for non-sticky sections */
       function elementScrollProgress(el, startRatio, endRatio) {
         if (!el) return 1;
         var rect = el.getBoundingClientRect();
@@ -1008,7 +1105,8 @@
         if (reducedMotion) return;
 
         var vw = window.innerWidth;
-        var isDesktop = vw > 820;
+        var vh = window.innerHeight;
+        var isStickyActive = vw > 820 && vh > 620;
 
         /* 1. Hero scroll-out editorial split (reversible) */
         if (actHero && wordNo && wordHello) {
@@ -1016,7 +1114,7 @@
           if (hRect.bottom > -40) {
             var hp = clamp(-hRect.top / Math.max(hRect.height * 0.85, 1), 0, 1);
             if (hp > 0.001) {
-              var shift = isDesktop ? hp * 48 : hp * 18;
+              var shift = vw > 820 ? hp * 48 : hp * 18;
               wordNo.style.transform = 'translate3d(' + (-shift).toFixed(1) + 'px,0,0)';
               wordHello.style.transform = 'translate3d(' + shift.toFixed(1) + 'px,0,0)';
               var heroOpacity = (1 - hp * 0.65).toFixed(3);
@@ -1035,10 +1133,10 @@
           }
         }
 
-        /* 2. Sticky Dialogue Stage (Desktop only, fully reversible) */
-        if (isDesktop && actDialogue) {
+        /* 2. Sticky Dialogue Stage (Desktop & tall viewports, fully reversible) */
+        if (isStickyActive && actDialogue) {
           var dRect = actDialogue.getBoundingClientRect();
-          var scrollable = actDialogue.offsetHeight - window.innerHeight;
+          var scrollable = actDialogue.offsetHeight - vh;
           if (scrollable > 0) {
             var p = clamp(-dRect.top / scrollable, 0, 1);
 
@@ -1046,45 +1144,40 @@
               stageRailFill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
             }
 
-            // Bad scene progressive steps: 0.00 -> 0.48
             applyListProgress(badGroups[0], range(p, 0.00, 0.08));
             applyListProgress(badGroups[1], range(p, 0.12, 0.22));
             applyListProgress(badGroups[2], range(p, 0.26, 0.36));
             applyListProgress(badGroups[3], range(p, 0.39, 0.48));
 
-            // Cross-morph transition: 0.52 -> 0.66
             var badOut = easeOut(range(p, 0.52, 0.62));
             var goodIn = easeOut(range(p, 0.58, 0.68));
 
             if (layerBad) {
               layerBad.style.opacity = (1 - badOut).toFixed(3);
-              layerBad.style.transform = 'translate3d(0,' + (-badOut * 22).toFixed(2) + 'px,0)';
+              layerBad.style.transform = 'translate3d(0,' + (-badOut * 18).toFixed(2) + 'px,0)';
               layerBad.style.pointerEvents = badOut > 0.5 ? 'none' : 'auto';
             }
 
             if (layerGood) {
               layerGood.style.opacity = goodIn.toFixed(3);
-              layerGood.style.transform = 'translate3d(0,' + ((1 - goodIn) * 22).toFixed(2) + 'px,0)';
+              layerGood.style.transform = 'translate3d(0,' + ((1 - goodIn) * 18).toFixed(2) + 'px,0)';
               layerGood.style.pointerEvents = goodIn > 0.5 ? 'auto' : 'none';
             }
 
-            // Good scene progressive steps: 0.64 -> 0.86
             applyListProgress(goodGroups[0], range(p, 0.62, 0.72));
             applyListProgress(goodGroups[1], range(p, 0.76, 0.86));
 
-            // Copy button rises cleanly once good scene is visible
-            var copyIn = easeOut(range(p, 0.80, 0.92));
+            var copyIn = easeOut(range(p, 0.78, 0.90));
             if (copyBtnDesktop) {
               copyBtnDesktop.style.opacity = copyIn.toFixed(3);
-              copyBtnDesktop.style.transform = 'translate3d(0,' + ((1 - copyIn) * 10).toFixed(2) + 'px,0)';
+              copyBtnDesktop.style.transform = 'translate3d(0,' + ((1 - copyIn) * 6).toFixed(2) + 'px,0)';
               copyBtnDesktop.style.pointerEvents = copyIn > 0.5 ? 'auto' : 'none';
             }
 
-            // State-synced text updates (zero redundant DOM writes)
             var isGood = p >= 0.58;
             if (isGood !== cachedModeGood) {
               cachedModeGood = isGood;
-              if (dialogueCanvas) dialogueCanvas.classList.toggle('is-good', isGood);
+              if (chatFrame) chatFrame.classList.toggle('is-good', isGood);
               if (stageMode) {
                 stageMode.classList.toggle('is-good', isGood);
                 stageMode.textContent = isGood ? '正確示範' : '錯誤示範';
@@ -1095,6 +1188,12 @@
             if (stageWatermark && wm !== cachedWatermark) {
               cachedWatermark = wm;
               stageWatermark.textContent = wm;
+            }
+
+            var pill = isGood ? '立即處理' : (p >= 0.40 ? '仍未進入正題' : '等待補充說明');
+            if (chatPillText && pill !== cachedPill) {
+              cachedPill = pill;
+              chatPillText.textContent = pill;
             }
 
             var clockText = '14:02 · 等待中';
@@ -1122,34 +1221,11 @@
           }
         }
 
-        /* 3. Payment scrub-in (reversible on scroll up) */
-        if (currencyInr) {
-          var pInr = easeOut(elementScrollProgress(currencyInr, 0.94, 0.56));
-          var xInr = isDesktop ? (1 - pInr) * -36 : 0;
-          var yInr = (1 - pInr) * 18;
-          currencyInr.style.opacity = pInr.toFixed(3);
-          currencyInr.style.transform = 'translate3d(' + xInr.toFixed(1) + 'px,' + yInr.toFixed(1) + 'px,0)';
-        }
-
-        if (currencyLtc) {
-          var pLtc = easeOut(elementScrollProgress(currencyLtc, 0.94, 0.56));
-          var xLtc = isDesktop ? (1 - pLtc) * 36 : 0;
-          var yLtc = (1 - pLtc) * 18;
-          currencyLtc.style.opacity = pLtc.toFixed(3);
-          currencyLtc.style.transform = 'translate3d(' + xLtc.toFixed(1) + 'px,' + yLtc.toFixed(1) + 'px,0)';
-        }
-
-        if (paymentFootnote) {
-          var pFoot = easeOut(elementScrollProgress(paymentFootnote, 0.96, 0.68));
-          paymentFootnote.style.opacity = pFoot.toFixed(3);
-          paymentFootnote.style.transform = 'translate3d(0,' + ((1 - pFoot) * 14).toFixed(1) + 'px,0)';
-        }
-
-        /* 4. Closing scrub-in (reversible on scroll up) */
+        /* 3. Closing scrub-in (reversible on scroll up) */
         if (closingStatement) {
           var pClose = easeOut(elementScrollProgress(closingStatement, 0.94, 0.52));
           closingStatement.style.opacity = pClose.toFixed(3);
-          closingStatement.style.transform = 'translate3d(0,' + ((1 - pClose) * 28).toFixed(1) + 'px,0)';
+          closingStatement.style.transform = 'translate3d(0,' + ((1 - pClose) * 26).toFixed(1) + 'px,0)';
         }
       }
 
