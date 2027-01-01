@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>NO HELLO — 別只說你好，直接講重點</title>
 <meta name="description" content="線上溝通時，別只傳一句你好。一次說明你的來意，讓每一次訊息都更有效率。">
-<meta name="theme-color" content="#08090D">
+<meta name="theme-color" content="#07080A">
 <link rel="canonical" href="https://no_hello.noobtw.top/">
 
 <!-- Open Graph -->
@@ -28,107 +28,52 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
 :root{
   color-scheme:dark;
-  /* Ultra Dark System */
-  --bg-main:#08090D;
-  --bg-sub:#0C0E13;
-  --bg-section:#11141B;
-  --bg-card:#161A23;
-  --border:#252A35;
-  --border-subtle:rgba(255,255,255,.06);
-  --text-main:#F2F3F5;
-  --text-muted:#A1A6B0;
-  --blurple:#5865F2;
-  --blurple-hover:#4752C4;
-  --success:#3BA55D;
-  --warning:#FAA61A;
+  --bg:#07080A;
+  --bg-secondary:#0B0D11;
+  --surface:#111318;
+  --surface-hover:#191C23;
 
-  /* Discord UI Tokens */
-  --discord-bg:#313338;
-  --discord-sidebar:#2B2D31;
-  --discord-secondary:#232428;
-  --discord-rail:#1E1F22;
-  --discord-card:#383A40;
-  --discord-hover:rgba(2,2,3,.14);
-  --discord-text:#F2F3F5;
-  --discord-muted:#949BA4;
+  --text:#F3F4F6;
+  --text-secondary:#A1A1AA;
+  --text-muted:#666B75;
+
+  --border:rgba(255,255,255,.07);
+  --border-hi:rgba(255,255,255,.14);
+
   --discord-blurple:#5865F2;
-  --discord-green:#23A55A;
-  --discord-red:#F23F43;
+  --success:#3BA55D;
+  --danger:#ED4245;
 
-  /* Layout & Type */
-  --max-w:1160px;
-  --px:clamp(16px,4vw,32px);
-  --radius-sm:8px;
-  --radius-md:12px;
-  --radius-lg:16px;
-  --btn-h:44px;
+  --max-w:1040px;
+  --px:clamp(20px,5vw,48px);
   --font-sans:"Inter","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   --font-mono:"IBM Plex Mono","Noto Sans TC",ui-monospace,Menlo,Consolas,monospace;
   --ease:cubic-bezier(.22,1,.36,1);
 }
 
 *,*::before,*::after{box-sizing:border-box}
-html{
-  scroll-behavior:smooth;
-  scroll-padding-top:64px;
-  background:var(--bg-main);
-}
+html{scroll-behavior:smooth;background:var(--bg)}
 body{
   margin:0;
   padding:0;
-  background:var(--bg-main);
-  color:var(--text-main);
-  font:400 16px/1.65 var(--font-sans);
+  background:var(--bg);
+  color:var(--text);
+  font:400 16px/1.7 var(--font-sans);
   overflow-x:clip;
   -webkit-font-smoothing:antialiased;
 }
-::selection{background:rgba(88,101,242,.42);color:#fff}
+::selection{background:rgba(88,101,242,.38);color:#fff}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{text-wrap:balance}
 
-/* Scrollbar */
-::-webkit-scrollbar{width:8px}
-::-webkit-scrollbar-track{background:var(--bg-main)}
-::-webkit-scrollbar-thumb{background:#252A35;border-radius:999px}
-::-webkit-scrollbar-thumb:hover{background:#353C4B}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:999px}
 
-/* Scroll Progress */
-.scroll-progress{
-  position:fixed;
-  top:0;left:0;right:0;
-  height:2px;
-  z-index:100;
-  background:var(--blurple);
-  transform-origin:left center;
-  transform:scaleX(var(--page-p,0));
-  will-change:transform;
-}
-
-/* Subtle Mood Wash */
-.mood-bg{
-  position:fixed;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
-}
-.mood-bad{
-  position:absolute;inset:0;
-  background:radial-gradient(ellipse 65% 55% at 55% 45%,rgba(242,63,67,.09),transparent 72%);
-  opacity:var(--mood-bad,0);
-  will-change:opacity;
-}
-.mood-good{
-  position:absolute;inset:0;
-  background:radial-gradient(ellipse 65% 55% at 55% 45%,rgba(35,165,90,.1),transparent 72%);
-  opacity:var(--mood-good,0);
-  will-change:opacity;
-}
-
-/* Unified Container */
 .container{
   width:100%;
   max-width:var(--max-w);
@@ -137,1287 +82,727 @@ h1,h2,h3{text-wrap:balance}
 }
 
 /* =========================================================
-   HEADER
+   STAGE 1 — HERO (NO TOP BAR, PURE VISUAL FOCUS)
    ========================================================= */
-.header{
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding-top:clamp(28px,4vw,44px);
+  padding-bottom:clamp(44px,7vw,76px);
+}
+.hero-corner{
+  font:600 12px/1 var(--font-mono);
+  letter-spacing:.14em;
+  color:var(--text-muted);
+  user-select:none;
+}
+
+.hero-center{
+  text-align:center;
+  max-width:780px;
+  margin-inline:auto;
+  padding-block:clamp(48px,9vh,96px) clamp(36px,6vh,64px);
+}
+.hero-label{
+  font:500 12px/1 var(--font-mono);
+  letter-spacing:.16em;
+  color:var(--discord-blurple);
+  margin-bottom:24px;
+  opacity:0;
+  transform:translateY(12px);
+  animation:fadeUp .6s var(--ease) .05s forwards;
+}
+.hero-title{
+  font-size:clamp(40px,7.6vw,84px);
+  font-weight:900;
+  line-height:1.12;
+  letter-spacing:-.03em;
+  margin-bottom:22px;
+}
+.hero-title .t1,
+.hero-title .t2{
+  display:block;
+  opacity:0;
+  transform:translateY(20px);
+  animation:fadeUp .7s var(--ease) forwards;
+}
+.hero-title .t1{
+  color:var(--text-secondary);
+  font-weight:700;
+  animation-delay:.14s;
+}
+.hero-title .t2{
+  color:var(--text);
+  margin-top:6px;
+  animation-delay:.28s;
+}
+.hero-sub{
+  font-size:clamp(16px,1.8vw,19px);
+  color:var(--text-secondary);
+  opacity:0;
+  transform:translateY(14px);
+  animation:fadeUp .65s var(--ease) .42s forwards;
+}
+
+/* Contrast Strip directly under Hero */
+.hero-contrast{
+  display:grid;
+  grid-template-columns:1fr 1px 1.35fr;
+  gap:28px;
+  align-items:center;
+  max-width:820px;
+  width:100%;
+  margin-inline:auto;
+  padding-top:28px;
+  border-top:1px solid var(--border);
+  opacity:0;
+  transform:translateY(16px);
+  animation:fadeUp .7s var(--ease) .56s forwards;
+}
+.hc-divider{
+  width:1px;
+  height:100%;
+  min-height:48px;
+  background:var(--border);
+}
+.hc-col{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.hc-tag{
+  font:500 11px/1 var(--font-mono);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.hc-bad .hc-tag{color:var(--danger)}
+.hc-good .hc-tag{color:var(--success)}
+.hc-bad .hc-msg{
+  font-size:18px;
+  color:var(--text-muted);
+  text-decoration:line-through;
+  text-decoration-color:rgba(237,66,69,.75);
+  text-decoration-thickness:2px;
+}
+.hc-good .hc-msg{
+  font-size:18px;
+  color:var(--text);
+  line-height:1.5;
+}
+
+/* =========================================================
+   STAGE 2 — THE PROBLEM (SCROLL-DRIVEN CONVERSATION)
+   ========================================================= */
+.problem-section{
+  background:var(--bg-secondary);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.problem-track{
+  position:relative;
+  height:260vh;
+}
+.problem-sticky{
   position:sticky;
   top:0;
-  z-index:60;
-  height:60px;
+  height:100vh;
   display:flex;
   align-items:center;
-  background:rgba(8,9,13,.84);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--border-subtle);
+  overflow:hidden;
 }
-.header-inner{
+.problem-grid{
+  display:grid;
+  grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);
+  gap:clamp(32px,6vw,72px);
+  align-items:center;
+  width:100%;
+}
+
+.problem-left{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+.stage-index{
+  font:500 12px/1 var(--font-mono);
+  letter-spacing:.12em;
+  color:var(--text-muted);
+}
+.problem-title{
+  font-size:clamp(30px,4.2vw,48px);
+  font-weight:900;
+  line-height:1.18;
+  letter-spacing:-.02em;
+}
+.problem-status{
+  font-size:16px;
+  color:var(--text-secondary);
+  min-height:1.7em;
+  transition:color .3s;
+}
+.problem-sticky[data-state="good"] .problem-status{color:var(--success)}
+
+.progress-line{
+  width:100%;
+  max-width:240px;
+  height:2px;
+  background:var(--border);
+  overflow:hidden;
+  margin-top:6px;
+}
+.progress-fill{
+  width:100%;
+  height:100%;
+  transform-origin:left;
+  transform:scaleX(var(--p,0));
+  background:var(--danger);
+  transition:background-color .35s;
+  will-change:transform;
+}
+.problem-sticky[data-state="good"] .progress-fill{background:var(--success)}
+
+/* Minimalist Independent Conversation Surface */
+.chat-surface{
+  position:relative;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  height:min(490px,calc(100vh - 120px));
+  overflow:hidden;
+  transition:border-color .4s ease;
+}
+.problem-sticky[data-state="bad"] .chat-surface{border-color:rgba(237,66,69,.24)}
+.problem-sticky[data-state="good"] .chat-surface{border-color:rgba(59,165,93,.32)}
+
+.chat-scene{
+  position:absolute;
+  inset:0;
+  padding:28px 0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:2px;
+  will-change:transform,opacity;
+}
+.scene-bad{
+  opacity:var(--bad-op,1);
+  transform:translate3d(0,calc(var(--shift,0) * -20px),0);
+}
+.scene-good{
+  opacity:var(--good-op,0);
+  transform:translate3d(0,calc((1 - var(--good-op,0)) * 20px),0);
+}
+
+.msg-group{
+  padding:8px 32px;
+  transition:background-color .16s ease,opacity .35s var(--ease),transform .38s var(--ease);
+}
+.msg-group:hover{background:var(--surface-hover)}
+.msg-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:4px;
+}
+.msg-author{
+  font:600 12px/1 var(--font-mono);
+  letter-spacing:.08em;
+  color:var(--discord-blurple);
+}
+.msg-author.support{color:var(--success)}
+.msg-time{
+  font:400 12px/1 var(--font-mono);
+  color:var(--text-muted);
+}
+.msg-body{
+  font-size:16px;
+  line-height:1.6;
+  color:var(--text);
+}
+.msg-body + .msg-body{margin-top:4px}
+
+.wait-gap{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:10px 32px;
+  font:400 12px/1 var(--font-mono);
+  color:rgba(237,66,69,.82);
+  transition:opacity .35s var(--ease),transform .35s var(--ease);
+}
+.wait-gap::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:rgba(237,66,69,.2);
+}
+
+.good-end-note{
+  margin:28px 32px 0;
+  padding-top:16px;
+  border-top:1px solid var(--border);
+  font:500 13px/1.5 var(--font-mono);
+  color:var(--success);
+  transition:opacity .35s var(--ease),transform .35s var(--ease);
+}
+
+.chat-scene [data-at]{
+  opacity:0;
+  transform:translate3d(0,12px,0);
+}
+.chat-scene [data-at].show{
+  opacity:1;
+  transform:none;
+}
+
+/* =========================================================
+   STAGE 3 — THE PSYCHOLOGY (ASYMMETRIC OFFSET, NO CARDS)
+   ========================================================= */
+.psych-section{
+  padding-block:clamp(88px,13vw,150px);
+}
+.psych-grid{
+  display:grid;
+  grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  gap:clamp(36px,6vw,84px);
+  align-items:start;
+}
+.psych-lead{
+  position:sticky;
+  top:96px;
+}
+.psych-title{
+  font-size:clamp(28px,3.8vw,42px);
+  font-weight:900;
+  line-height:1.22;
+  letter-spacing:-.02em;
+  margin-top:14px;
+}
+
+.psych-list{
+  display:flex;
+  flex-direction:column;
+}
+.psych-item{
+  padding:28px 0;
+  border-top:1px solid var(--border);
+  display:grid;
+  grid-template-columns:56px minmax(0,1fr);
+  gap:16px;
+  align-items:baseline;
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity .55s var(--ease),transform .55s var(--ease);
+}
+.psych-item:last-child{border-bottom:1px solid var(--border)}
+.psych-item.in{opacity:1;transform:none}
+.psych-num{
+  font:500 14px/1 var(--font-mono);
+  color:var(--text-muted);
+}
+.psych-item h3{
+  font-size:20px;
+  font-weight:700;
+  margin-bottom:8px;
+  color:var(--text);
+}
+.psych-item p{
+  font-size:16px;
+  color:var(--text-secondary);
+  line-height:1.65;
+}
+
+/* =========================================================
+   STAGE 4 — THE BETTER WAY (FINALE)
+   ========================================================= */
+.better-section{
+  background:var(--bg-secondary);
+  border-top:1px solid var(--border);
+  padding-top:clamp(88px,13vw,148px);
+  padding-bottom:clamp(56px,8vw,88px);
+}
+.better-title{
+  font-size:clamp(32px,5.2vw,60px);
+  font-weight:900;
+  line-height:1.16;
+  letter-spacing:-.025em;
+  max-width:780px;
+  margin-bottom:44px;
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity .65s var(--ease),transform .65s var(--ease);
+}
+.better-title.in{opacity:1;transform:none}
+
+/* Minimal Formula Row */
+.formula{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:14px 18px;
+  margin-bottom:32px;
+  font:600 16px/1 var(--font-sans);
+  color:var(--text);
+}
+.formula span.plus{
+  font-family:var(--font-mono);
+  color:var(--text-muted);
+  font-weight:400;
+}
+.formula span.part{
+  padding-bottom:6px;
+  border-bottom:2px solid var(--border-hi);
+}
+.formula span.part.accent{border-color:var(--discord-blurple)}
+
+/* Final Example Block */
+.example-block{
+  max-width:680px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-left:2px solid var(--discord-blurple);
+  border-radius:10px;
+  padding:24px 28px;
+  margin-bottom:84px;
+  transition:border-color .25s;
+}
+.example-block.copied{border-left-color:var(--success)}
+.example-text{
+  font-size:18px;
+  line-height:1.7;
+  color:var(--text);
+  margin-bottom:18px;
+}
+.example-foot{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:16px;
 }
-.brand{
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  text-decoration:none;
-  color:var(--text-main);
-  font:800 15px/1 var(--font-sans);
-  letter-spacing:.04em;
-}
-.brand-mark{
-  width:24px;height:24px;
-  border-radius:7px;
-  background:var(--blurple);
-  display:grid;
-  place-items:center;
-  font:700 12px/1 var(--font-mono);
-  color:#fff;
-}
-.nav{
-  display:flex;
-  align-items:center;
-  gap:24px;
-  list-style:none;
-  margin:0;padding:0;
-}
-.nav a{
-  display:inline-flex;
-  align-items:center;
-  height:36px;
-  text-decoration:none;
+.example-meta{
+  font:400 12px/1 var(--font-mono);
   color:var(--text-muted);
-  font:500 14px/1 var(--font-sans);
-  transition:color .2s;
 }
-.nav a:hover,.nav a.active{color:var(--text-main)}
-
-/* =========================================================
-   SECTION 01 — HERO
-   ========================================================= */
-.hero{
-  min-height:calc(100vh - 60px);
-  display:flex;
-  align-items:center;
-  padding-block:64px;
-  background:radial-gradient(ellipse 75% 60% at 50% 0%,rgba(88,101,242,.1),transparent 65%);
-}
-.hero-inner{
-  display:grid;
-  grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
-  gap:40px;
-  align-items:center;
-  transform-origin:left center;
-  transform:scale(calc(1 - var(--hero-p,0) * .08)) translate3d(0,calc(var(--hero-p,0) * -28px),0);
-  opacity:calc(1 - var(--hero-p,0) * .8);
-  will-change:transform,opacity;
-}
-.kicker{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  font:500 12px/1 var(--font-mono);
-  color:var(--blurple);
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  margin-bottom:18px;
-}
-.kicker::before{
-  content:"";
-  width:8px;height:8px;border-radius:50%;
-  background:var(--blurple);
-}
-.hero-title{
-  font-size:clamp(38px,6vw,68px);
-  font-weight:900;
-  line-height:1.14;
-  letter-spacing:-.025em;
-  margin-bottom:20px;
-}
-.hero-title .muted-line{
-  display:block;
-  font-weight:500;
-  font-size:.54em;
-  color:var(--text-muted);
-  margin-bottom:8px;
-}
-.hero-strike{
-  position:relative;
-  display:inline-block;
-  color:var(--text-main);
-  padding:0 10px 4px;
-  margin-inline:4px;
-  border-radius:8px;
-  background:rgba(88,101,242,.16);
-  border:1px solid rgba(88,101,242,.38);
-}
-.hero-strike::after{
-  content:"";
-  position:absolute;
-  left:-4px;right:-4px;top:52%;
-  height:4px;border-radius:999px;
-  background:var(--discord-red);
-  transform-origin:left;
-  transform:rotate(-5deg) scaleX(0);
-  animation:slash .45s var(--ease) .45s forwards;
-}
-.hero-desc{
-  font-size:17px;
-  color:var(--text-muted);
-  max-width:520px;
-  margin-bottom:28px;
-}
-.hero-actions{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:14px;
-}
-.btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  height:var(--btn-h);
-  padding:0 22px;
-  border-radius:var(--radius-sm);
-  font:600 15px/1 var(--font-sans);
-  text-decoration:none;
+.copy-link{
+  background:none;
+  border:none;
+  padding:6px 0;
+  font:600 14px/1 var(--font-sans);
+  color:var(--discord-blurple);
   cursor:pointer;
-  border:1px solid transparent;
-  transition:background-color .18s,border-color .18s,transform .14s var(--ease),color .18s;
+  transition:color .2s,opacity .2s;
 }
-.btn:active{transform:scale(.98)}
-.btn-blurple{
-  background:var(--blurple);
-  color:#fff;
-}
-.btn-blurple:hover{background:var(--blurple-hover)}
-.btn-secondary{
-  background:var(--bg-card);
-  border-color:var(--border);
-  color:var(--text-main);
-}
-.btn-secondary:hover{background:#1D222E;border-color:#353C4B}
-.btn svg{width:16px;height:16px;flex:none}
+.copy-link:hover{opacity:.82}
+.copy-link.done{color:var(--success)}
 
-/* Hero Right: Mini Discord Preview Card */
-.hero-preview{
-  background:var(--discord-bg);
-  border:1px solid var(--border);
-  border-radius:var(--radius-md);
-  overflow:hidden;
-  box-shadow:0 24px 48px -20px rgba(0,0,0,.75);
-}
-.hp-bar{
-  height:40px;
-  padding:0 14px;
-  background:var(--discord-sidebar);
-  border-bottom:1px solid #1E1F22;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  font:600 13px/1 var(--font-sans);
-  color:var(--discord-text);
-}
-.hp-bar span.hash{color:var(--discord-muted);margin-right:4px}
-.hp-tag{
-  font:500 11px/1 var(--font-mono);
-  color:var(--discord-muted);
-}
-.hp-body{padding:14px 0}
-.hp-divider{
-  margin:8px 14px;
-  border-top:1px solid rgba(255,255,255,.07);
-}
-
-/* =========================================================
-   DISCORD MESSAGE COMPONENT (SHARED)
-   ========================================================= */
-.d-msg{
-  display:grid;
-  grid-template-columns:40px minmax(0,1fr);
-  gap:0 14px;
-  padding:5px 16px;
-  transition:background-color .14s ease,opacity .3s var(--ease),transform .32s var(--ease);
-}
-.d-msg:hover{background:var(--discord-hover)}
-.d-msg.compact{padding-top:2px;padding-bottom:2px}
-.d-avatar{
-  width:40px;height:40px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  font:700 14px/1 var(--font-sans);
-  color:#fff;
-  margin-top:2px;
-  user-select:none;
-}
-.d-avatar.user{background:var(--discord-blurple)}
-.d-avatar.support{background:var(--discord-green)}
-.d-gutter{
-  font:400 11px/22px var(--font-mono);
-  color:transparent;
-  text-align:right;
-  user-select:none;
-}
-.d-msg:hover .d-gutter{color:var(--discord-muted)}
-.d-content{min-width:0}
-.d-meta{
+/* Quiet Ending */
+.ending{
+  padding-top:32px;
+  border-top:1px solid var(--border);
   display:flex;
   align-items:baseline;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-bottom:2px;
-}
-.d-user{
-  font:600 15px/1.3 var(--font-sans);
-  color:var(--discord-text);
-}
-.d-user.is-support{color:#57F287}
-.d-role{
-  font:600 10px/1 var(--font-sans);
-  padding:2px 5px;
-  border-radius:3px;
-  background:var(--discord-blurple);
-  color:#fff;
-  vertical-align:middle;
-  letter-spacing:.03em;
-}
-.d-time{
-  font:400 12px/1 var(--font-sans);
-  color:var(--discord-muted);
-}
-.d-text{
-  font:400 15px/1.45 var(--font-sans);
-  color:#DBDEE1;
-  overflow-wrap:break-word;
-}
-.d-wait{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin:10px 16px;
-  color:var(--warning);
-  font:500 12px/1 var(--font-mono);
-}
-.d-wait::before,.d-wait::after{
-  content:"";
-  flex:1;
-  height:1px;
-  background:rgba(250,166,26,.28);
-}
-
-/* =========================================================
-   SECTION 02 — STICKY DISCORD STORYTELLING
-   ========================================================= */
-.story-section{
-  background:var(--bg-sub);
-  border-top:1px solid var(--border-subtle);
-  border-bottom:1px solid var(--border-subtle);
-}
-.story-track{
-  position:relative;
-  height:290vh;
-}
-.story-sticky{
-  position:sticky;
-  top:60px;
-  height:calc(100vh - 60px);
-  display:flex;
-  align-items:center;
-  overflow:hidden;
-}
-.story-layout{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 300px;
-  gap:28px;
-  align-items:center;
-  width:100%;
-}
-
-/* Discord Desktop Window */
-.discord-app{
-  display:grid;
-  grid-template-columns:56px 168px minmax(0,1fr);
-  height:min(520px,calc(100vh - 130px));
-  background:var(--discord-bg);
-  border:1px solid var(--border);
-  border-radius:var(--radius-lg);
-  overflow:hidden;
-  box-shadow:0 28px 60px -24px rgba(0,0,0,.85);
-  transition:border-color .35s ease;
-}
-.story-sticky[data-mode="bad"] .discord-app{border-color:rgba(242,63,67,.35)}
-.story-sticky[data-mode="good"] .discord-app{border-color:rgba(35,165,90,.42)}
-
-/* Narrow Server Rail */
-.d-rail{
-  background:var(--discord-rail);
-  padding:12px 0;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:10px;
-}
-.d-srv{
-  position:relative;
-  width:38px;height:38px;
-  border-radius:50%;
-  background:#313338;
-  display:grid;
-  place-items:center;
-  font:700 13px/1 var(--font-mono);
-  color:var(--discord-muted);
-}
-.d-srv.active{
-  border-radius:12px;
-  background:var(--discord-blurple);
-  color:#fff;
-}
-.d-srv.active::before{
-  content:"";
-  position:absolute;
-  left:-9px;
-  width:4px;height:24px;
-  border-radius:0 4px 4px 0;
-  background:#fff;
-}
-.d-rail-sep{width:24px;height:2px;background:#35363C;border-radius:2px}
-
-/* Channel Sidebar */
-.d-sidebar{
-  background:var(--discord-sidebar);
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  border-right:1px solid rgba(0,0,0,.22);
-  min-width:0;
-}
-.d-guild-head{
-  height:48px;
-  padding:0 14px;
-  display:flex;
-  align-items:center;
-  font:700 14px/1 var(--font-sans);
-  color:var(--discord-text);
-  border-bottom:1px solid #1E1F22;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.d-channels{padding:12px 8px;display:flex;flex-direction:column;gap:3px}
-.d-cat{
-  font:700 11px/1 var(--font-sans);
-  color:var(--discord-muted);
-  padding:4px 6px 6px;
-  letter-spacing:.04em;
-}
-.d-ch{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  padding:6px 8px;
-  border-radius:6px;
-  font:500 14px/1.2 var(--font-sans);
-  color:var(--discord-muted);
-}
-.d-ch.active{
-  background:rgba(255,255,255,.08);
-  color:var(--discord-text);
-}
-.d-ch-hash{color:var(--discord-muted);font-weight:700}
-
-.d-me-bar{
-  height:50px;
-  padding:0 10px;
-  background:var(--discord-secondary);
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
-.d-me-av{
-  position:relative;
-  width:30px;height:30px;
-  border-radius:50%;
-  background:var(--discord-blurple);
-  display:grid;place-items:center;
-  font:700 12px/1 var(--font-sans);
-  color:#fff;
-  flex:none;
-}
-.d-me-av::after{
-  content:"";
-  position:absolute;right:-1px;bottom:-1px;
-  width:10px;height:10px;border-radius:50%;
-  background:var(--discord-green);
-  border:2px solid var(--discord-secondary);
-}
-.d-me-info{min-width:0}
-.d-me-name{font:600 13px/1.2 var(--font-sans);color:var(--discord-text)}
-.d-me-stat{font:400 11px/1.2 var(--font-sans);color:var(--discord-muted)}
-
-/* Main Chat Pane */
-.d-main{
-  display:flex;
-  flex-direction:column;
-  min-width:0;
-  background:var(--discord-bg);
-}
-.d-header{
-  height:48px;
-  padding:0 16px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  border-bottom:1px solid #1E1F22;
-  flex:none;
-}
-.d-header-left{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  min-width:0;
-}
-.d-header-title{font:700 15px/1 var(--font-sans);color:var(--discord-text)}
-.d-header-topic{
-  font:400 13px/1 var(--font-sans);
-  color:var(--discord-muted);
-  padding-left:10px;
-  border-left:1px solid rgba(255,255,255,.1);
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.d-mode-pill{
-  font:600 11px/1 var(--font-mono);
-  padding:4px 8px;
-  border-radius:4px;
-  white-space:nowrap;
-  background:rgba(242,63,67,.16);
-  color:#FF8B8E;
-  transition:background-color .3s,color .3s;
-}
-.story-sticky[data-mode="good"] .d-mode-pill{
-  background:rgba(35,165,90,.18);
-  color:#57F287;
-}
-
-/* Message Stage (NO inner scrollbar) */
-.d-viewport{
-  position:relative;
-  flex:1;
-  overflow:hidden;
-}
-.d-scene{
-  position:absolute;
-  inset:0;
-  padding:14px 0;
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-start;
-  will-change:transform,opacity;
-}
-.d-scene-bad{
-  opacity:var(--bad-op,1);
-  transform:translate3d(0,calc(var(--bad-shift,0) * -22px),0);
-}
-.d-scene-good{
-  opacity:var(--good-op,0);
-  transform:translate3d(0,calc((1 - var(--good-op,0)) * 22px),0);
-}
-
-.d-scene [data-at]{
-  opacity:0;
-  transform:translate3d(0,10px,0);
-}
-.d-scene [data-at].show{
-  opacity:1;
-  transform:none;
-}
-
-.d-result-bar{
-  margin:auto 16px 4px;
-  padding:10px 14px;
-  border-radius:var(--radius-sm);
-  background:rgba(35,165,90,.12);
-  border:1px solid rgba(35,165,90,.35);
-  color:#D7F5E3;
-  font:500 13px/1.5 var(--font-sans);
-}
-.d-result-bar strong{color:#57F287}
-
-/* Discord Input Footer */
-.d-input-wrap{
-  padding:0 16px 14px;
-  flex:none;
-}
-.d-input-box{
-  height:40px;
-  padding:0 14px;
-  border-radius:var(--radius-sm);
-  background:var(--discord-card);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  font:400 13px/1 var(--font-sans);
-  color:var(--discord-muted);
-}
-
-/* Right Contextual Narrative Panel */
-.story-aside{
-  display:flex;
-  flex-direction:column;
-  gap:14px;
-  min-width:0;
-}
-.aside-step{
-  font:600 12px/1 var(--font-mono);
-  color:var(--text-muted);
-  letter-spacing:.06em;
-}
-.aside-title{
-  font-size:24px;
-  font-weight:800;
-  line-height:1.3;
-  color:var(--text-main);
-}
-.aside-desc{
-  font-size:15px;
-  color:var(--text-muted);
-  line-height:1.65;
-}
-.aside-metrics{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-  margin-top:4px;
-}
-.metric-box{
-  background:var(--bg-card);
-  border:1px solid var(--border);
-  border-radius:var(--radius-sm);
-  padding:10px 12px;
-}
-.metric-label{font:500 11px/1 var(--font-mono);color:var(--text-muted);margin-bottom:4px}
-.metric-val{font:700 16px/1.2 var(--font-mono);color:var(--text-main)}
-.story-sticky[data-mode="bad"] .metric-val.accent{color:var(--discord-red)}
-.story-sticky[data-mode="good"] .metric-val.accent{color:var(--success)}
-
-.aside-rail{
-  height:3px;
-  background:var(--border);
-  border-radius:999px;
-  overflow:hidden;
-  margin-top:6px;
-}
-.aside-rail-fill{
-  height:100%;
-  width:100%;
-  transform-origin:left;
-  transform:scaleX(var(--story-p,0));
-  background:var(--discord-red);
-  transition:background-color .3s;
-  will-change:transform;
-}
-.story-sticky[data-mode="good"] .aside-rail-fill{background:var(--success)}
-
-/* =========================================================
-   SECTION 03 — WHY IT MATTERS
-   ========================================================= */
-.section{padding-block:80px}
-.section-alt{background:var(--bg-section);border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle)}
-.sec-head{margin-bottom:36px}
-.sec-head h2{
-  font-size:clamp(26px,3.6vw,36px);
-  font-weight:800;
-  line-height:1.25;
-  margin-bottom:10px;
-}
-.sec-head p{color:var(--text-muted);max-width:560px}
-
-.why-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:20px;
-}
-.why-card{
-  background:var(--bg-card);
-  border:1px solid var(--border);
-  border-radius:var(--radius-md);
-  padding:24px;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  opacity:0;
-  transform:translate3d(0,16px,0);
-  transition:opacity .5s var(--ease),transform .5s var(--ease),border-color .2s;
-}
-.why-card.in{opacity:1;transform:none}
-.why-card:hover{border-color:#3A4254}
-.why-num{
-  font:600 13px/1 var(--font-mono);
-  color:var(--blurple);
-}
-.why-card h3{font-size:18px;font-weight:700}
-.why-card p{font-size:15px;color:var(--text-muted);line-height:1.6}
-
-/* =========================================================
-   SECTION 04 — BETTER OPENING (AVOID vs NATURAL COPY)
-   ========================================================= */
-.better-grid{
-  display:grid;
-  grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
-  gap:28px;
-  align-items:stretch;
-}
-.panel{
-  background:var(--bg-card);
-  border:1px solid var(--border);
-  border-radius:var(--radius-md);
-  padding:26px;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:20px;
-}
-.panel h3{font-size:20px;font-weight:800;margin-bottom:8px}
-.panel p.sub{font-size:15px;color:var(--text-muted)}
-
-.bad-list{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  list-style:none;
-  margin:18px 0 0;
-  padding:0;
-}
-.bad-list li{
-  padding:7px 13px;
-  border-radius:var(--radius-sm);
-  background:var(--bg-sub);
-  border:1px solid var(--border);
-  color:var(--text-muted);
-  font:500 14px/1.2 var(--font-sans);
-  text-decoration:line-through;
-  text-decoration-color:var(--discord-red);
-  text-decoration-thickness:2px;
-  transition:border-color .18s,color .18s;
-}
-.bad-list li:hover{border-color:rgba(242,63,67,.5);color:var(--text-main)}
-
-.sample-box{
-  background:var(--discord-bg);
-  border:1px solid var(--border);
-  border-radius:var(--radius-sm);
-  padding:14px 16px;
-  margin-top:16px;
-  transition:border-color .2s;
-}
-.sample-box.flash{border-color:var(--success)}
-.sample-meta{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  margin-bottom:6px;
-  font:600 13px/1 var(--font-sans);
-  color:var(--discord-text);
-}
-.sample-meta span{font:400 11px/1 var(--font-sans);color:var(--discord-muted)}
-.sample-text{font:400 15px/1.55 var(--font-sans);color:#DBDEE1}
-
-.panel-foot{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
-  padding-top:14px;
-  border-top:1px solid var(--border-subtle);
-}
-.panel-hint{font-size:13px;color:var(--text-muted)}
-
-/* =========================================================
-   SECTION 05 — CLOSING & FOOTER
-   ========================================================= */
-.closing{
-  padding-block:80px 56px;
-  border-top:1px solid var(--border-subtle);
-  background:var(--bg-main);
-}
-.closing-box{
-  display:flex;
-  align-items:flex-end;
   justify-content:space-between;
   flex-wrap:wrap;
-  gap:24px;
-  padding-bottom:44px;
-  border-bottom:1px solid var(--border-subtle);
+  gap:12px 24px;
 }
-.closing h2{
-  font-size:clamp(30px,5vw,52px);
-  font-weight:900;
-  line-height:1.15;
-  letter-spacing:-.02em;
+.ending-brand{
+  font:700 14px/1 var(--font-mono);
+  letter-spacing:.12em;
+  color:var(--text);
 }
-.closing h2 span{color:var(--success)}
-.closing p{color:var(--text-muted);margin-top:10px;font-size:16px}
-
-.footer{
-  padding-top:24px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:12px;
-  font:400 13px/1.4 var(--font-mono);
+.ending-tagline{
+  font:400 14px/1.4 var(--font-sans);
   color:var(--text-muted);
 }
 
-/* Toast */
-.toast{
-  position:fixed;
-  left:50%;
-  bottom:22px;
-  transform:translateX(-50%) translateY(16px);
-  background:var(--bg-card);
-  border:1px solid var(--success);
-  color:var(--text-main);
-  padding:10px 18px;
-  border-radius:999px;
-  font:500 14px/1 var(--font-sans);
-  box-shadow:0 16px 32px -12px rgba(0,0,0,.85);
-  opacity:0;
-  pointer-events:none;
-  z-index:200;
-  transition:opacity .2s var(--ease),transform .24s var(--ease);
+@keyframes fadeUp{
+  to{opacity:1;transform:none}
 }
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-@keyframes slash{from{transform:rotate(-5deg) scaleX(0)}to{transform:rotate(-5deg) scaleX(1)}}
 
 /* =========================================================
-   RESPONSIVE BREAKPOINTS
+   MOBILE & TABLET — SIMPLIFIED FLOW, NO LONG STICKY
    ========================================================= */
-@media (max-width:1120px){
-  .discord-app{grid-template-columns:56px minmax(0,1fr)}
-  .d-sidebar{display:none}
-  .story-layout{grid-template-columns:minmax(0,1fr) 260px}
-}
+@media (max-width:900px){
+  .hero{min-height:auto;gap:40px}
+  .hero-center{padding-block:32px 12px}
+  .hero-contrast{grid-template-columns:1fr;gap:20px}
+  .hc-divider{width:100%;height:1px;min-height:0}
 
-@media (max-width:960px){
-  .hero{min-height:auto;padding-block:52px}
-  .hero-inner{grid-template-columns:1fr;gap:28px;transform:none!important;opacity:1!important}
-  .why-grid{grid-template-columns:1fr}
-  .better-grid{grid-template-columns:1fr}
-
-  /* Mobile: Disable long sticky & sidebar; clean stacked Discord thread */
-  .story-track{height:auto!important;padding-block:56px}
-  .story-sticky{position:static;height:auto;overflow:visible}
-  .story-layout{grid-template-columns:1fr;gap:20px}
-  .story-aside{order:-1}
-  .aside-rail{display:none}
-
-  .discord-app{
-    grid-template-columns:minmax(0,1fr);
-    height:auto;
-  }
-  .d-rail,.d-sidebar{display:none}
-  .d-viewport{overflow:visible}
-  .d-scene{
+  .problem-track{height:auto!important;padding-block:72px}
+  .problem-sticky{position:static;height:auto;overflow:visible}
+  .problem-grid{grid-template-columns:1fr;gap:28px}
+  .progress-line{display:none}
+  .chat-surface{height:auto;overflow:visible}
+  .chat-scene{
     position:static;
+    padding:20px 0;
     opacity:1!important;
     transform:none!important;
   }
-  .d-scene-good{
-    border-top:1px solid rgba(35,165,90,.35);
-    padding-top:16px;
+  .scene-good{
+    border-top:1px solid rgba(59,165,93,.3);
   }
-  .d-scene [data-at]{opacity:1!important;transform:none!important}
-}
+  .msg-group{padding:8px 20px}
+  .wait-gap,.good-end-note{margin-inline:20px}
+  .chat-scene [data-at]{opacity:1!important;transform:none!important}
 
-@media (max-width:600px){
-  .nav{display:none}
-  .section{padding-block:56px}
-  .d-header-topic{display:none}
-  .hero-actions{flex-direction:column;align-items:stretch}
-  .btn{width:100%}
+  .psych-grid{grid-template-columns:1fr;gap:32px}
+  .psych-lead{position:static}
+  .psych-item{grid-template-columns:44px minmax(0,1fr)}
 }
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .hero-strike::after{transform:rotate(-5deg) scaleX(1)!important;animation:none!important}
-  .hero-inner{transform:none!important;opacity:1!important}
-  .story-track{height:auto!important;padding-block:56px}
-  .story-sticky{position:static;height:auto;overflow:visible}
-  .discord-app{height:auto}
-  .d-viewport{overflow:visible}
-  .d-scene{position:static;opacity:1!important;transform:none!important}
-  .d-scene-good{border-top:1px solid rgba(35,165,90,.35)}
-  .d-scene [data-at],.why-card{opacity:1!important;transform:none!important}
+  .hero-label,.hero-title .t1,.hero-title .t2,.hero-sub,.hero-contrast,.psych-item,.better-title{
+    opacity:1!important;
+    transform:none!important;
+    animation:none!important;
+    transition:none!important;
+  }
+  .problem-track{height:auto!important;padding-block:72px}
+  .problem-sticky{position:static;height:auto;overflow:visible}
+  .chat-surface{height:auto;overflow:visible}
+  .chat-scene{position:static;opacity:1!important;transform:none!important}
+  .scene-good{border-top:1px solid rgba(59,165,93,.3)}
+  .chat-scene [data-at]{opacity:1!important;transform:none!important}
 }
 </style>
 </head>
 <body>
-<div class="scroll-progress" aria-hidden="true"></div>
-<div class="mood-bg" aria-hidden="true">
-  <div class="mood-bad"></div>
-  <div class="mood-good"></div>
-</div>
-
-<header class="header">
-  <div class="container header-inner">
-    <a class="brand" href="#hero">
-      <span class="brand-mark" aria-hidden="true">#</span>
-      <span>NO HELLO</span>
-    </a>
-    <nav aria-label="主導覽">
-      <ul class="nav" id="nav-links">
-        <li><a href="#story">對話示範</a></li>
-        <li><a href="#why">三個原因</a></li>
-        <li><a href="#better">正確寫法</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-
 <main>
-  <!-- SECTION 01 — HERO -->
-  <section class="hero" id="hero">
+  <!-- STAGE 1 — HERO -->
+  <section class="hero">
     <div class="container">
-      <div class="hero-inner">
-        <div>
-          <p class="kicker">ONLINE CHAT ETIQUETTE</p>
-          <h1 class="hero-title">
-            <span class="muted-line">線上溝通時，</span>
-            別只說<span class="hero-strike">你好</span>，直接講重點。
-          </h1>
-          <p class="hero-desc">別讓一句「你好」或「在嗎」，把對話停在原地。第一則訊息就說明來意，對方看到就能直接回覆你。</p>
-          <div class="hero-actions">
-            <a class="btn btn-blurple" href="#story">
-              <span>往下看對話示範</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
-            </a>
-            <a class="btn btn-secondary" href="#better">直接看正確寫法</a>
-          </div>
-        </div>
+      <div class="hero-corner">NO HELLO</div>
+    </div>
 
-        <div class="hero-preview" aria-hidden="true">
-          <div class="hp-bar">
-            <div><span class="hash">#</span>general</div>
-            <span class="hp-tag">對照預覽</span>
-          </div>
-          <div class="hp-body">
-            <div class="d-msg">
-              <div class="d-avatar user">U</div>
-              <div class="d-content">
-                <div class="d-meta"><span class="d-user">User</span><span class="d-time">今天 14:02</span></div>
-                <div class="d-text">你好</div>
-              </div>
-            </div>
-            <div class="d-wait">對話停住，等對方反問</div>
-            <div class="hp-divider"></div>
-            <div class="d-msg">
-              <div class="d-avatar user">U</div>
-              <div class="d-content">
-                <div class="d-meta"><span class="d-user">User</span><span class="d-time">今天 14:02</span></div>
-                <div class="d-text">嗨，我想了解一下 SWN PANEL 的相關資訊，想詢問購買方式和使用上的問題。</div>
-              </div>
-            </div>
-          </div>
+    <div class="container">
+      <div class="hero-center">
+        <p class="hero-label">A BETTER WAY TO MESSAGE</p>
+        <h1 class="hero-title">
+          <span class="t1">別只說你好。</span>
+          <span class="t2">直接說你要什麼。</span>
+        </h1>
+        <p class="hero-sub">少一次等待，少一次無效通知。</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="hero-contrast" aria-label="訊息對比">
+        <div class="hc-col hc-bad">
+          <span class="hc-tag">避免</span>
+          <p class="hc-msg">你好</p>
+        </div>
+        <div class="hc-divider" aria-hidden="true"></div>
+        <div class="hc-col hc-good">
+          <span class="hc-tag">直接說明</span>
+          <p class="hc-msg">你好，想問一下上次提到的事情目前進度如何？</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 02 — STICKY DISCORD STORYTELLING -->
-  <section class="story-section" id="story" aria-label="Discord 風格對話比較">
-    <div class="story-track" id="story-track">
-      <div class="story-sticky" id="story-sticky" data-mode="bad">
+  <!-- STAGE 2 — THE PROBLEM -->
+  <section class="problem-section" aria-label="對話過程對比">
+    <div class="problem-track" id="problem-track">
+      <div class="problem-sticky" id="problem-sticky" data-state="bad">
         <div class="container">
-          <div class="story-layout">
-            <!-- Discord Desktop Frame -->
-            <div class="discord-app">
-              <div class="d-rail" aria-hidden="true">
-                <div class="d-srv active">NH</div>
-                <div class="d-rail-sep"></div>
-                <div class="d-srv">S</div>
-                <div class="d-srv">T</div>
-              </div>
-
-              <aside class="d-sidebar" aria-hidden="true">
-                <div>
-                  <div class="d-guild-head">溝通示範社群</div>
-                  <div class="d-channels">
-                    <div class="d-cat">文字頻道</div>
-                    <div class="d-ch active"><span class="d-ch-hash">#</span>general</div>
-                    <div class="d-ch"><span class="d-ch-hash">#</span>help-desk</div>
-                  </div>
-                </div>
-                <div class="d-me-bar">
-                  <div class="d-me-av">U</div>
-                  <div class="d-me-info">
-                    <div class="d-me-name">User</div>
-                    <div class="d-me-stat">線上</div>
-                  </div>
-                </div>
-              </aside>
-
-              <div class="d-main">
-                <div class="d-header">
-                  <div class="d-header-left">
-                    <span class="d-ch-hash">#</span>
-                    <span class="d-header-title">general</span>
-                    <span class="d-header-topic">別只傳你好，直接說明來意</span>
-                  </div>
-                  <span class="d-mode-pill" id="mode-pill">錯誤示範</span>
-                </div>
-
-                <div class="d-viewport">
-                  <!-- Bad Conversation -->
-                  <div class="d-scene d-scene-bad" id="scene-bad">
-                    <div class="d-msg show" data-at="0.00">
-                      <div class="d-avatar user">U</div>
-                      <div class="d-content">
-                        <div class="d-meta"><span class="d-user">User</span><span class="d-time">今天 14:02</span></div>
-                        <div class="d-text">你好</div>
-                      </div>
-                    </div>
-
-                    <div class="d-msg show" data-at="0.08">
-                      <div class="d-avatar support">S</div>
-                      <div class="d-content">
-                        <div class="d-meta"><span class="d-user is-support">Support</span><span class="d-role">STAFF</span><span class="d-time">今天 14:03</span></div>
-                        <div class="d-text">你好，請問有什麼事情嗎？</div>
-                      </div>
-                    </div>
-
-                    <div class="d-wait" data-at="0.16">等待 5 分鐘 · 對方只能空等</div>
-
-                    <div class="d-msg" data-at="0.24">
-                      <div class="d-avatar user">U</div>
-                      <div class="d-content">
-                        <div class="d-meta"><span class="d-user">User</span><span class="d-time">今天 14:08</span></div>
-                        <div class="d-text">我想問一下 SWN PANEL</div>
-                      </div>
-                    </div>
-
-                    <div class="d-msg" data-at="0.33">
-                      <div class="d-avatar support">S</div>
-                      <div class="d-content">
-                        <div class="d-meta"><span class="d-user is-support">Support</span><span class="d-role">STAFF</span><span class="d-time">今天 14:09</span></div>
-                        <div class="d-text">請問您想了解哪方面的資訊？</div>
-                      </div>
-                    </div>
-
-                    <div class="d-wait" data-at="0.41">又過了 4 分鐘 · 再次打斷</div>
-
-                    <div class="d-msg" data-at="0.47">
-                      <div class="d-avatar user">U</div>
-                      <div class="d-content">
-                        <div class="d-meta"><span class="d-user">User</span><span class="d-time">今天 14:13</span></div>
-                        <div class="d-text">想了解購買相關的事情</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Good Conversation -->
-                  <div class="d-scene d-scene-good" id="scene-good">
-                    <div class="d-msg" data-at="0.62">
-                      <div class="d-avatar user">U</div>
-                      <div class="d-content">
-                        <div class="d-meta"><span class="d-user">User</span><span class="d-time">今天 14:02</span></div>
-                        <div class="d-text">嗨，我想了解一下 SWN PANEL 的相關資訊，想詢問購買方式和使用上的問題。</div>
-                      </div>
-                    </div>
-
-                    <div class="d-msg" data-at="0.74">
-                      <div class="d-avatar support">S</div>
-                      <div class="d-content">
-                        <div class="d-meta"><span class="d-user is-support">Support</span><span class="d-role">STAFF</span><span class="d-time">今天 14:03</span></div>
-                        <div class="d-text">可以，你想先了解哪個部分？</div>
-                      </div>
-                    </div>
-
-                    <div class="d-msg" data-at="0.83">
-                      <div class="d-avatar user">U</div>
-                      <div class="d-content">
-                        <div class="d-meta"><span class="d-user">User</span><span class="d-time">今天 14:03</span></div>
-                        <div class="d-text">想先確認購買後的使用方式，以及後續支援。</div>
-                      </div>
-                    </div>
-
-                    <div class="d-result-bar" data-at="0.90">
-                      <strong>1 分鐘內直接進入正題</strong> — 省去 10 分鐘無效等待與反覆確認。
-                    </div>
-                  </div>
-                </div>
-
-                <div class="d-input-wrap">
-                  <div class="d-input-box">
-                    <span id="input-hint">往下滾動以推進對話進度⋯⋯</span>
-                    <span id="input-clock">14:02</span>
-                  </div>
-                </div>
-              </div>
+          <div class="problem-grid">
+            <div class="problem-left">
+              <span class="stage-index" id="stage-index">01 / 對話停在原地</span>
+              <h2 class="problem-title">一句你好，<br>然後呢？</h2>
+              <p class="problem-status" id="problem-status">對方收到通知，卻只能等你打下一句。</p>
+              <div class="progress-line" aria-hidden="true"><div class="progress-fill"></div></div>
             </div>
 
-            <!-- Right Contextual Panel -->
-            <aside class="story-aside">
-              <span class="aside-step" id="aside-step">STEP 01 / 05</span>
-              <h2 class="aside-title" id="aside-title">只說「你好」，對話立刻停住</h2>
-              <p class="aside-desc" id="aside-desc">對方切過來回覆你，卻不知道你要問什麼，只能乾等你補充下一句。</p>
-              <div class="aside-metrics">
-                <div class="metric-box">
-                  <div class="metric-label">經過時間</div>
-                  <div class="metric-val accent" id="metric-time">1 分鐘</div>
+            <div class="chat-surface">
+              <!-- Bad Flow -->
+              <div class="chat-scene scene-bad" id="scene-bad">
+                <div class="msg-group show" data-at="0.00">
+                  <div class="msg-head">
+                    <span class="msg-author">USER</span>
+                    <span class="msg-time">14:02</span>
+                  </div>
+                  <p class="msg-body">你好</p>
                 </div>
-                <div class="metric-box">
-                  <div class="metric-label">訊息數</div>
-                  <div class="metric-val" id="metric-msgs">2 則</div>
+
+                <div class="msg-group show" data-at="0.08">
+                  <div class="msg-head">
+                    <span class="msg-author support">SUPPORT</span>
+                    <span class="msg-time">14:03</span>
+                  </div>
+                  <p class="msg-body">嗨？</p>
+                </div>
+
+                <div class="wait-gap" data-at="0.18">等待 5 分鐘</div>
+
+                <div class="msg-group" data-at="0.24">
+                  <div class="msg-head">
+                    <span class="msg-author">USER</span>
+                    <span class="msg-time">14:08</span>
+                  </div>
+                  <p class="msg-body">想問個事情</p>
+                </div>
+
+                <div class="msg-group" data-at="0.32">
+                  <div class="msg-head">
+                    <span class="msg-author support">SUPPORT</span>
+                    <span class="msg-time">14:09</span>
+                  </div>
+                  <p class="msg-body">什麼事？</p>
+                </div>
+
+                <div class="wait-gap" data-at="0.40">又等了 4 分鐘</div>
+
+                <div class="msg-group" data-at="0.46">
+                  <div class="msg-head">
+                    <span class="msg-author">USER</span>
+                    <span class="msg-time">14:13</span>
+                  </div>
+                  <p class="msg-body">想了解一下購買相關的資訊</p>
                 </div>
               </div>
-              <div class="aside-rail" aria-hidden="true"><div class="aside-rail-fill"></div></div>
-            </aside>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- SECTION 03 — WHY IT MATTERS -->
-  <section class="section" id="why">
-    <div class="container">
-      <div class="sec-head">
-        <h2>為什麼不要只說「你好」？</h2>
-        <p>線上文字訊息和面對面聊天不同，把一句話拆成好幾次傳送只會拖慢雙方。</p>
-      </div>
-      <div class="why-grid">
-        <article class="why-card">
-          <span class="why-num">01</span>
-          <h3>打斷對方的專注</h3>
-          <p>通知跳出來，對方放下手邊的事切過來只看到一句「你好」，思緒被打斷卻還無法幫你處理。</p>
-        </article>
-        <article class="why-card">
-          <span class="why-num">02</span>
-          <h3>增加無謂的來回</h3>
-          <p>每次只丟出片段資訊，對方就必須反覆追問「想問哪個？」、「哪方面的問題？」，雙方都耗時。</p>
-        </article>
-        <article class="why-card">
-          <span class="why-num">03</span>
-          <h3>延長等待時間</h3>
-          <p>如果對方剛好離開電腦，一次說清楚就能讓對方回來直接回答；只傳招呼則會讓問題多卡好幾個小時。</p>
-        </article>
-      </div>
-    </div>
-  </section>
+              <!-- Good Flow -->
+              <div class="chat-scene scene-good" id="scene-good">
+                <div class="msg-group" data-at="0.64">
+                  <div class="msg-head">
+                    <span class="msg-author">USER</span>
+                    <span class="msg-time">14:02</span>
+                  </div>
+                  <p class="msg-body">嗨，想了解一下購買相關資訊，</p>
+                  <p class="msg-body">想先確認使用方式和後續支援。</p>
+                </div>
 
-  <!-- SECTION 04 — BETTER OPENING -->
-  <section class="section section-alt" id="better">
-    <div class="container">
-      <div class="better-grid">
-        <div class="panel">
-          <div>
-            <h3>這些開場方式，盡量避免</h3>
-            <p class="sub">下面這些訊息都不包含具體需求，只會讓對話多卡一輪。</p>
-            <ul class="bad-list">
-              <li>你好</li>
-              <li>在嗎？</li>
-              <li>有人嗎？</li>
-              <li>可以問一下嗎？</li>
-              <li>我有問題</li>
-              <li>忙嗎？</li>
-            </ul>
-          </div>
-          <div class="panel-foot">
-            <span class="panel-hint">純粹跟朋友閒聊除外，有明確問題時建議直接說明。</span>
-          </div>
-        </div>
+                <div class="msg-group" data-at="0.78">
+                  <div class="msg-head">
+                    <span class="msg-author support">SUPPORT</span>
+                    <span class="msg-time">14:03</span>
+                  </div>
+                  <p class="msg-body">可以，我跟你說明。</p>
+                </div>
 
-        <div class="panel">
-          <div>
-            <h3>改成這樣寫，自然又有效率</h3>
-            <p class="sub">保留禮貌的問候，接著在同一則訊息裡把想問的事補上。</p>
-            <div class="sample-box" id="sample-box">
-              <div class="sample-meta">User <span>今天 14:02</span></div>
-              <div class="sample-text" id="sample-text">嗨，我想了解一下 SWN PANEL 的相關資訊，想詢問購買方式和使用上的問題。</div>
+                <p class="good-end-note" data-at="0.88">1 分鐘，直接進入正題。</p>
+              </div>
             </div>
           </div>
-          <div class="panel-foot">
-            <span class="panel-hint">對方看到訊息當下就能直接回答你。</span>
-            <button type="button" class="btn btn-blurple" id="copy-btn">
-              <svg id="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span id="copy-label">複製範例</span>
-            </button>
-          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 05 — CLOSING & FOOTER -->
-  <section class="closing" id="final">
+  <!-- STAGE 3 — THE PSYCHOLOGY -->
+  <section class="psych-section">
     <div class="container">
-      <div class="closing-box">
-        <div>
-          <h2>少一點等待，<br><span>多一點效率。</span></h2>
-          <p>即使對方不在線上，也可以直接把問題完整留言出去。</p>
+      <div class="psych-grid">
+        <div class="psych-lead">
+          <span class="stage-index">02 / THE PSYCHOLOGY</span>
+          <h2 class="psych-title">問題不在你好，<br>而在資訊不完整。</h2>
         </div>
-        <a class="btn btn-secondary" href="#hero">回到頂部 ↑</a>
+
+        <div class="psych-list">
+          <article class="psych-item">
+            <span class="psych-num">01</span>
+            <div>
+              <h3>專注被打斷</h3>
+              <p>對方收到通知，卻不知道你真正想問什麼。</p>
+            </div>
+          </article>
+
+          <article class="psych-item">
+            <span class="psych-num">02</span>
+            <div>
+              <h3>無效等待</h3>
+              <p>雙方必須多次來回，才能開始處理真正的問題。</p>
+            </div>
+          </article>
+
+          <article class="psych-item">
+            <span class="psych-num">03</span>
+            <div>
+              <h3>資訊不足</h3>
+              <p>對方無法預先判斷事情內容，也無法準備答案。</p>
+            </div>
+          </article>
+        </div>
       </div>
-      <footer class="footer">
-        <span>NO HELLO — 別只說你好，直接講重點</span>
-        <span>no_hello.noobtw.top</span>
+    </div>
+  </section>
+
+  <!-- STAGE 4 — THE BETTER WAY -->
+  <section class="better-section">
+    <div class="container">
+      <h2 class="better-title">一次說清楚，<br>就是最好的禮貌。</h2>
+
+      <div class="formula" aria-label="訊息結構">
+        <span class="part">問候</span>
+        <span class="plus" aria-hidden="true">+</span>
+        <span class="part accent">具體問題</span>
+        <span class="plus" aria-hidden="true">+</span>
+        <span class="part">必要背景</span>
+      </div>
+
+      <div class="example-block" id="example-block">
+        <p class="example-text" id="example-text">嗨，想詢問一下目前的進度。我這邊需要確認後續安排，方便時再回覆我就可以。</p>
+        <div class="example-foot">
+          <span class="example-meta">完整範例</span>
+          <button type="button" class="copy-link" id="copy-btn">複製這段話</button>
+        </div>
+      </div>
+
+      <footer class="ending">
+        <span class="ending-brand">NO HELLO</span>
+        <span class="ending-tagline">Make every message meaningful.</span>
       </footer>
     </div>
   </section>
 </main>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
-  var root = document.documentElement;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var desktopMQ = window.matchMedia('(min-width: 961px)');
+  var desktop = window.matchMedia('(min-width: 901px)');
 
-  var heroEl = $('hero');
-  var storyTrack = $('story-track');
-  var storySticky = $('story-sticky');
-  var modePill = $('mode-pill');
-  var asideStep = $('aside-step');
-  var asideTitle = $('aside-title');
-  var asideDesc = $('aside-desc');
-  var metricTime = $('metric-time');
-  var metricMsgs = $('metric-msgs');
-  var inputHint = $('input-hint');
-  var inputClock = $('input-clock');
-
+  var track = $('problem-track');
+  var sticky = $('problem-sticky');
+  var stageIndex = $('stage-index');
+  var statusEl = $('problem-status');
   var badNodes = Array.prototype.slice.call(document.querySelectorAll('#scene-bad [data-at]'));
   var goodNodes = Array.prototype.slice.call(document.querySelectorAll('#scene-good [data-at]'));
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll('#nav-links a'));
-  var navItems = navLinks.map(function(a){
-    return { a: a, el: document.querySelector(a.getAttribute('href')) };
-  }).filter(function(item){ return item.el; });
 
-  var stages = [
-    {
-      at: 0.00,
-      mode: 'bad',
-      pill: '錯誤示範',
-      step: 'STEP 01 / 05',
-      title: '只說「你好」，對話立刻停住',
-      desc: '對方切過來回覆你，卻不知道你要問什麼，只能乾等你補充下一句。',
-      time: '1 分鐘',
-      msgs: '2 則',
-      clock: '14:03',
-      hint: 'User 正在輸入⋯⋯'
-    },
-    {
-      at: 0.24,
-      mode: 'bad',
-      pill: '錯誤示範',
-      step: 'STEP 02 / 05',
-      title: '補了一句，但資訊還是不足',
-      desc: '等了五分鐘才補上對象，但沒有說明想問什麼，對方只好再追問一次。',
-      time: '7 分鐘',
-      msgs: '4 則',
-      clock: '14:09',
-      hint: 'User 正在輸入⋯⋯'
-    },
-    {
-      at: 0.44,
-      mode: 'bad',
-      pill: '拖延中',
-      step: 'STEP 03 / 05',
-      title: '拖了 11 分鐘，還沒真正開始',
-      desc: '來回了五則訊息、歷經兩次等待，連具體問題都還沒進入重點。',
-      time: '11 分鐘',
-      msgs: '5 則',
-      clock: '14:13',
-      hint: '雙方反覆等待中⋯⋯'
-    },
-    {
-      at: 0.58,
-      mode: 'good',
-      pill: '正確示範',
-      step: 'STEP 04 / 05',
-      title: '換成一開始就把來意講清楚',
-      desc: '自然地打個招呼，接著在同一則訊息說明要了解的方向，一點也不生硬。',
-      time: '0 分鐘',
-      msgs: '1 則',
-      clock: '14:02',
-      hint: 'Support 正在輸入⋯⋯'
-    },
-    {
-      at: 0.74,
-      mode: 'good',
-      pill: '高效率',
-      step: 'STEP 05 / 05',
-      title: '1 分鐘內直接進入重點',
-      desc: '對方不用猜測你的需求，馬上就能針對你的問題展開討論，零無效等待。',
-      time: '1 分鐘',
-      msgs: '3 則',
-      clock: '14:03',
-      hint: '傳送訊息到 #general'
-    }
+  var beats = [
+    { at: 0.00, state: 'bad',  idx: '01 / 對話停在原地',   msg: '對方收到通知，卻只能等你打下一句。' },
+    { at: 0.24, state: 'bad',  idx: '01 / 反覆追問',       msg: '又等了幾分鐘，依然沒有足夠資訊。' },
+    { at: 0.46, state: 'bad',  idx: '01 / 拖了 11 分鐘',   msg: '五則訊息過去，才終於說出想問什麼。' },
+    { at: 0.60, state: 'good', idx: '01 / 換一種方式',     msg: '一開始就把需求講清楚。' },
+    { at: 0.78, state: 'good', idx: '01 / 一次到位',       msg: '對方看到當下就能直接回答。' }
   ];
 
-  function clamp(v, min, max){ return v < min ? min : (v > max ? max : v); }
+  function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
 
-  var lastIdx = -1;
-  var ticking = false;
+  var lastBeat = -1;
+  var queued = false;
 
   function render(){
-    ticking = false;
-    var y = window.scrollY || document.documentElement.scrollTop;
+    queued = false;
+    if(reduced || !desktop.matches) return;
+
     var vh = window.innerHeight || 1;
-    var maxScroll = document.documentElement.scrollHeight - vh;
-    var pageP = maxScroll > 0 ? clamp(y / maxScroll, 0, 1) : 0;
-    root.style.setProperty('--page-p', pageP.toFixed(4));
+    var rect = track.getBoundingClientRect();
+    var travel = track.offsetHeight - vh;
+    var p = travel > 0 ? clamp(-rect.top / travel, 0, 1) : 0;
 
-    var active = navItems[0];
-    navItems.forEach(function(item){
-      if(item.el.getBoundingClientRect().top <= vh * 0.4){ active = item; }
-    });
-    navItems.forEach(function(item){
-      item.a.classList.toggle('active', item === active && y > 100);
-    });
+    sticky.style.setProperty('--p', p.toFixed(4));
 
-    if(reduced || !desktopMQ.matches){
-      root.style.setProperty('--hero-p', '0');
-      root.style.setProperty('--mood-bad', '0');
-      root.style.setProperty('--mood-good', '0');
-      return;
-    }
-
-    var heroRect = heroEl.getBoundingClientRect();
-    var heroP = clamp(-heroRect.top / (heroRect.height * 0.75 || 1), 0, 1);
-    root.style.setProperty('--hero-p', heroP.toFixed(4));
-
-    var sRect = storyTrack.getBoundingClientRect();
-    var travel = storyTrack.offsetHeight - (vh - 60);
-    var p = travel > 0 ? clamp(-(sRect.top - 60) / travel, 0, 1) : 0;
-    storySticky.style.setProperty('--story-p', p.toFixed(4));
-
-    var inStory = sRect.top < vh * 0.55 && sRect.bottom > vh * 0.25;
-    if(inStory){
-      var badM = p < 0.56 ? clamp((p - 0.12) / 0.35, 0, 1) : clamp(1 - (p - 0.56) / 0.08, 0, 1);
-      var goodM = p >= 0.56 ? clamp((p - 0.56) / 0.16, 0, 1) : 0;
-      root.style.setProperty('--mood-bad', badM.toFixed(3));
-      root.style.setProperty('--mood-good', goodM.toFixed(3));
-    } else {
-      root.style.setProperty('--mood-bad', '0');
-      root.style.setProperty('--mood-good', '0');
-    }
-
-    var switchT = clamp((p - 0.52) / 0.1, 0, 1);
-    storySticky.style.setProperty('--bad-op', (1 - switchT).toFixed(3));
-    storySticky.style.setProperty('--bad-shift', switchT.toFixed(3));
-    storySticky.style.setProperty('--good-op', switchT.toFixed(3));
+    var t = clamp((p - 0.54) / 0.1, 0, 1);
+    sticky.style.setProperty('--bad-op', (1 - t).toFixed(3));
+    sticky.style.setProperty('--shift', t.toFixed(3));
+    sticky.style.setProperty('--good-op', t.toFixed(3));
 
     badNodes.forEach(function(el){
       el.classList.toggle('show', p >= (parseFloat(el.getAttribute('data-at')) || 0));
@@ -1427,36 +812,31 @@ h1,h2,h3{text-wrap:balance}
     });
 
     var idx = 0;
-    for(var i = 0; i < stages.length; i++){
-      if(p >= stages[i].at){ idx = i; }
+    for(var i = 0; i < beats.length; i++){
+      if(p >= beats[i].at){ idx = i; }
     }
-    if(idx !== lastIdx){
-      lastIdx = idx;
-      var s = stages[idx];
-      storySticky.setAttribute('data-mode', s.mode);
-      modePill.textContent = s.pill;
-      asideStep.textContent = s.step;
-      asideTitle.textContent = s.title;
-      asideDesc.textContent = s.desc;
-      metricTime.textContent = s.time;
-      metricMsgs.textContent = s.msgs;
-      inputClock.textContent = s.clock;
-      inputHint.textContent = s.hint;
+    if(idx !== lastBeat){
+      lastBeat = idx;
+      var b = beats[idx];
+      sticky.setAttribute('data-state', b.state);
+      stageIndex.textContent = b.idx;
+      statusEl.textContent = b.msg;
     }
   }
 
-  function schedule(){
-    if(!ticking){
-      ticking = true;
+  function onScroll(){
+    if(!queued){
+      queued = true;
       window.requestAnimationFrame(render);
     }
   }
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule, { passive: true });
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
   render();
 
-  /* Why cards reveal */
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.why-card'));
+  /* Reveal for Stage 3 & Stage 4 */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.psych-item, .better-title'));
   if(!reduced && 'IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
@@ -1465,48 +845,33 @@ h1,h2,h3{text-wrap:balance}
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15 });
-    cards.forEach(function(c){ io.observe(c); });
+    }, { threshold: 0.18 });
+    reveals.forEach(function(el){ io.observe(el); });
   } else {
-    cards.forEach(function(c){ c.classList.add('in'); });
+    reveals.forEach(function(el){ el.classList.add('in'); });
   }
 
-  /* Copy example */
+  /* Quiet Copy Action */
   var copyBtn = $('copy-btn');
-  var copyLabel = $('copy-label');
-  var copyIcon = $('copy-icon');
-  var sampleText = $('sample-text');
-  var sampleBox = $('sample-box');
-  var toast = $('toast');
-  var toastT = null;
-  var copyT = null;
+  var exampleText = $('example-text');
+  var exampleBlock = $('example-block');
+  var copyTimer = null;
 
-  function showToast(msg){
-    toast.textContent = msg;
-    toast.classList.add('show');
-    clearTimeout(toastT);
-    toastT = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
-  }
-
-  function finishCopy(ok){
-    if(!ok){
-      showToast('瀏覽器不支援自動複製，請手動選取。');
-      return;
-    }
-    sampleBox.classList.add('flash');
-    copyLabel.textContent = '已複製';
-    copyIcon.innerHTML = '<polyline points="20 6 9 17 4 12"/>';
-    showToast('已複製範例訊息，直接貼上即可');
-    clearTimeout(copyT);
-    copyT = setTimeout(function(){
-      sampleBox.classList.remove('flash');
-      copyLabel.textContent = '複製範例';
-      copyIcon.innerHTML = '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>';
+  function doneCopy(ok){
+    if(!ok) return;
+    copyBtn.textContent = '已複製';
+    copyBtn.classList.add('done');
+    exampleBlock.classList.add('copied');
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(function(){
+      copyBtn.textContent = '複製這段話';
+      copyBtn.classList.remove('done');
+      exampleBlock.classList.remove('copied');
     }, 1800);
   }
 
   copyBtn.addEventListener('click', function(){
-    var text = sampleText.textContent.trim();
+    var text = exampleText.textContent.trim();
     function fallback(){
       var ta = document.createElement('textarea');
       ta.value = text;
@@ -1518,10 +883,10 @@ h1,h2,h3{text-wrap:balance}
       var ok = false;
       try{ ok = document.execCommand('copy'); } catch(e){ ok = false; }
       ta.remove();
-      finishCopy(ok);
+      doneCopy(ok);
     }
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){ finishCopy(true); }, fallback);
+      navigator.clipboard.writeText(text).then(function(){ doneCopy(true); }, fallback);
     } else {
       fallback();
     }
